@@ -43,6 +43,8 @@
 
   let seminars = [];
 
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+
   const fill = (ul, items, emptyText) => {
     ul.replaceChildren();
     if (!items.length) {
@@ -53,14 +55,17 @@
       return;
     }
     for (const s of items) {
+      // Line 1: "date time | Name Surname"; line 2: title.
+      const head = el('span', 'seminar-head');
+      head.append(el('span', 'seminar-date', formatDate(s.date)));
+      if (s.name) {
+        const sep = el('span', 'seminar-sep', '|');
+        sep.setAttribute('aria-hidden', 'true');
+        head.append(sep, el('span', 'seminar-name', s.name));
+      }
       const li = document.createElement('li');
-      const when = document.createElement('span');
-      when.className = 'seminar-date';
-      when.textContent = formatDate(s.date);
-      const what = document.createElement('span');
-      what.className = 'seminar-what';
-      what.textContent = [s.name, s.title].filter(Boolean).join(' · ');
-      li.append(when, what);
+      li.append(head);
+      if (s.title) li.append(el('span', 'seminar-what', s.title));
       ul.append(li);
     }
   };
