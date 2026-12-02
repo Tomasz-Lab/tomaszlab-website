@@ -1,23 +1,72 @@
 ---
 layout: default
 title: Contact
-description: "How to reach the group."
+description: "How to reach the Structural and Functional Genomics Group at Sano Centre for Computational Medicine."
 permalink: /contact/
 ---
 
-<section class="section-space">
-  <div class="container narrow">
-    <header class="section-head reveal">
-      <p class="eyebrow">Say hello</p>
-      <h1>Contact</h1>
-      <p>How to reach the group.</p>
-    </header>
+<section class="section-space contact-page">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <p class="eyebrow">Say hello</p>
+        <h1>Contact</h1>
+        <p class="contact-lead">Reach out for collaborations, student opportunities, or general questions.</p>
 
-    {% if site.email %}
-    <p class="reveal">Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-    {% endif %}
-    {% if site.github_username %}
-    <p class="reveal">GitHub: <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">github.com/{{ site.github_username }}</a></p>
-    {% endif %}
+        <dl class="contact-list">
+          <dt>Group</dt>
+          <dd>Structural and Functional Genomics Group</dd>
+
+          <dt>Affiliation</dt>
+          <dd><a href="https://sano.science/" target="_blank" rel="noopener">Sano Centre for Computational Medicine</a></dd>
+
+          <dt>Address</dt>
+          <dd>
+            Room 109, floor 1, Czarnowiejska 36 building C5, 30-054 Kraków, Poland
+            <a class="contact-directions" href="https://maps.app.goo.gl/8YYZzohGP6D8z6TG9" target="_blank" rel="noopener">Open in Google Maps</a>
+          </dd>
+
+          <dt>Email</dt>
+          <dd><a href="mailto:t.kosciolek@sanoscience.org">t.kosciolek@sanoscience.org</a></dd>
+
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/Tomasz-Lab" target="_blank" rel="noopener">https://github.com/Tomasz-Lab</a></dd>
+
+          <dt>Website</dt>
+          <dd><a href="https://sano.science/" target="_blank" rel="noopener">https://sano.science/</a></dd>
+        </dl>
+      </div>
+
+      <div class="contact-map reveal">
+        <div id="contact-map" role="region" aria-label="Map showing the group's location"></div>
+        <noscript>
+          <p class="contact-map-fallback"><a href="https://maps.app.goo.gl/8YYZzohGP6D8z6TG9" target="_blank" rel="noopener">View the location on Google Maps</a></p>
+        </noscript>
+      </div>
+    </div>
   </div>
 </section>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+<script>
+  (function () {
+    var pos = [50.066617, 19.921051];
+    var map = L.map('contact-map', { scrollWheelZoom: false }).setView(pos, 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    L.marker(pos)
+      .addTo(map)
+      .bindPopup('<strong>Structural and Functional Genomics Group</strong><br>Czarnowiejska 36, building C5, Kraków')
+      .openPopup();
+    // Wheel zoom only after the user clicks the map, so page scrolling isn't hijacked.
+    map.once('focus', function () { map.scrollWheelZoom.enable(); });
+  })();
+</script>
