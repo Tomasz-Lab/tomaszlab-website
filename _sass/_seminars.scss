@@ -125,6 +125,13 @@
   hyphens: auto;
 }
 
+/* Right column of the first row: centred against the Upcoming card beside it. */
+.seminars-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .seminars-copy a {
   color: var(--brand);
   text-decoration: underline;
