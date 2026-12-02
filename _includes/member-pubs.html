@@ -1,0 +1,18 @@
+{%- comment -%}
+  Publications linked to one person (_plugins/publications.rb), newest first.
+  include.member
+{%- endcomment -%}
+{%- if include.member.publications.size > 0 -%}
+<section class="member-pubs">
+  <h3>Publications</h3>
+  <ul>
+    {%- for pub in include.member.publications %}
+    <li>
+      {{ pub.title | escape }}
+      <span class="member-pub-date">{{ pub.pub_date }}</span>
+      {%- if pub.doi %} <a href="https://doi.org/{{ pub.doi | escape }}" target="_blank" rel="noopener">DOI</a>{% endif -%}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

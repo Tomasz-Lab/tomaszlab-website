@@ -1,12 +1,15 @@
 {%- comment -%}
   One person from the members collection.
   include.member, include.expandable (bool), include.show_position (bool), include.featured (bool)
+  person.publications is filled in by _plugins/publications.rb.
 {%- endcomment -%}
 {%- assign person = include.member -%}
 {%- assign bio = person.content | strip -%}
+{%- assign has_pubs = false -%}
+{%- if person.publications.size > 0 -%}{%- assign has_pubs = true -%}{%- endif -%}
 {%- assign can_expand = false -%}
-{%- if include.expandable and bio != "" -%}
-  {%- assign can_expand = true -%}
+{%- if include.expandable -%}
+  {%- if bio != "" or has_pubs -%}{%- assign can_expand = true -%}{%- endif -%}
 {%- endif -%}
 {%- assign portrait = person.image -%}
 {%- unless portrait contains "/assets/" -%}
@@ -20,10 +23,10 @@
 {%- endif -%}
 
 {%- if can_expand -%}
-<details class="member-card{% if include.featured %} is-featured{% endif %}">
+<details class="member-card{% if include.featured %} is-featured{% endif %}" id="{{ person.slug }}">
   <summary>
 {%- else -%}
-<article class="member-card{% if include.featured %} is-featured{% endif %} is-static">
+<article class="member-card{% if include.featured %} is-featured{% endif %} is-static" id="{{ person.slug }}">
   <div class="member-face">
 {%- endif -%}
     <span class="member-photo">
@@ -39,16 +42,18 @@
       <span class="member-position">{{ person.position }}</span>
       {%- endif -%}
       {%- if can_expand -%}
-      <span class="member-cue">Bio</span>
+      <span class="member-cue">{% if bio != "" %}Bio{% else %}Publications{% endif %}</span>
       {%- endif -%}
     </span>
 {%- if can_expand -%}
   </summary>
   <div class="member-bio">
     {{ person.content }}
+    {% include member-pubs.html member=person %}
   </div>
 </details>
 {%- else -%}
   </div>
+  {% include member-pubs.html member=person %}
 </article>
 {%- endif -%}

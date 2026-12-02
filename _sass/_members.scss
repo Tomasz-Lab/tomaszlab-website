@@ -270,3 +270,29 @@
   margin: 0 1.15rem 1.1rem;
   padding: 0.15rem 0 0.15rem;
 }
+
+.member-pubs {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(26, 35, 50, 0.22);
+}
+
+.member-pubs h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--brand);
+}
+
+.member-pubs ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.member-pubs li + li {
+  margin-top: 0.35rem;
+}
+
+.member-pub-date {
+  color: var(--ink-soft);
+}

@@ -153,3 +153,20 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(node);
   });
 });
+
+// Publications: keep the abstract toggle label in step, and open a member card when its link (#slug) is followed.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.pub-abstract').forEach((details) => {
+    const summary = details.querySelector('summary');
+    details.addEventListener('toggle', () => {
+      summary.textContent = details.open ? 'Hide abstract' : 'Show abstract';
+    });
+  });
+
+  const openFromHash = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+});
