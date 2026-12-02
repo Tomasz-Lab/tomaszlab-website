@@ -1,0 +1,23 @@
+---
+layout: default
+title: Contact
+description: "How to reach the group."
+permalink: /contact/
+---
+
+<section class="section-space">
+  <div class="container narrow">
+    <header class="section-head reveal">
+      <p class="eyebrow">Say hello</p>
+      <h1>Contact</h1>
+      <p>How to reach the group.</p>
+    </header>
+
+    {% if site.email %}
+    <p class="reveal">Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    {% endif %}
+    {% if site.github_username %}
+    <p class="reveal">GitHub: <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">github.com/{{ site.github_username }}</a></p>
+    {% endif %}
+  </div>
+</section>

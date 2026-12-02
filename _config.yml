@@ -1,5 +1,5 @@
 # Site settings
-title: SFB Lab
+title: Structural and Functional Genomics Group
 email: example@gmail.com
 description: >-
   Structural and Functional Genomics Lab
@@ -7,6 +7,8 @@ description: >-
 # The Pages workflow overrides baseurl with the live base path.
 baseurl: "/tomaszlab-website"
 url: "https://tomasz-lab.github.io"
+
+github_username: Tomasz-Lab
 
 # Build settings
 markdown: kramdown
@@ -48,6 +50,12 @@ project_stacks:
 extra_sitemap_urls:
   - /projects/
   - /members/
+  - /research/
+  - /tools/
+  - /publications/
+  - /collaborators/
+  - /join/
+  - /contact/
 
 # Exclude from processing
 exclude:

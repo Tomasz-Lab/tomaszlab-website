@@ -97,3 +97,19 @@
   margin: 1rem 0 0;
   color: var(--ink-soft);
 }
+
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.research-links .btn {
+  flex: 1 1 12rem;
+  padding: 1.2rem 1.5rem;
+  font-size: 1.05rem;
+}
+
+.seminars-empty {
+  color: var(--ink-soft);
+}

@@ -1,0 +1,32 @@
+---
+layout: default
+title: Tools
+description: "Software and web tools developed by the group."
+permalink: /tools/
+---
+
+<section class="section-space">
+  <div class="container narrow">
+    <header class="section-head reveal">
+      <p class="eyebrow">Research</p>
+      <h1>Tools</h1>
+      <p>Software and web tools developed by the group.</p>
+    </header>
+
+    {% assign tools = site.projects | where: "stack", "Tools" | sort: "sequence" %}
+    {% if tools.size > 0 %}
+    <ol class="blog-list">
+      {% for project in tools %}
+      <li class="blog-card reveal">
+        <a href="{{ project.url | relative_url }}" class="blog-card-link">
+          <h2 class="blog-card-title">{{ project.title }}</h2>
+          {% if project.description %}<p class="blog-card-subtitle">{{ project.description }}</p>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="reveal">No tools listed yet. See <a href="{{ '/projects/' | relative_url }}">Projects</a> for current work.</p>
+    {% endif %}
+  </div>
+</section>

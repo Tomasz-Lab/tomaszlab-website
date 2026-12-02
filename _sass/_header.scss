@@ -30,6 +30,7 @@
   font-family: "Roboto", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.01em;
+  line-height: 1.2;
 }
 
 .brand-dot {
@@ -42,6 +43,7 @@
 
 .primary-nav {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: 0.35rem;
 }
@@ -64,45 +66,16 @@
   background: linear-gradient(135deg, var(--brand), #4d6d91);
 }
 
-.nav-link-ext {
-  border: 1px dashed rgba(140, 47, 57, 0.45);
+.nav-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-cluster {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-}
-
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 0.2rem;
-  padding: 0.15rem;
-  border: 1px solid rgba(26, 35, 50, 0.12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.65);
-}
-
-.lang-switch-opt {
-  font-family: "Source Code Pro", ui-monospace, monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  padding: 0.32rem 0.45rem;
-  border-radius: 999px;
-  color: var(--ink-soft);
-}
-
-.lang-switch-opt.is-active {
-  color: var(--ink);
-  background: rgba(140, 47, 57, 0.16);
-}
-
-.lang-switch-opt.is-unavailable {
-  opacity: 0.45;
-  cursor: default;
 }
 
 .nav-toggle {
