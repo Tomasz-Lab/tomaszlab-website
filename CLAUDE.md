@@ -25,14 +25,13 @@ A project's explicit `image:` is therefore also its `og:image`, so keep it PNG (
 [_layouts/default.html](_layouts/default.html) injects:
 
 - WebSite JSON-LD with `alternateName` — homepage only (gated on `page.url == '/'`)
-- Person JSON-LD with `sameAs` — `/about/` only
 - `<link rel="alternate" hreflang>` (en / ko / x-default) — for any page with `translations:` in front matter
 
 When debugging Google/social cards, check the layout AND [_plugins/og_image.rb](_plugins/og_image.rb) before `_config.yml`.
 
-### Language switch
+### Navigation
 
-The header shows EN / PL on every page. Polish copy is not written yet. When a translation exists, set `translations.pl` to its path in that page's front matter and [_layouts/default.html](_layouts/default.html) turns PL into a link. The template blog and resume were removed.
+The header is a Liquid list in [_layouts/default.html](_layouts/default.html): Home, People (`/members/`), Research, Collaborators, Join Our Team, Contact, plus a GitHub icon from `site.github_username`. Research is a landing page (`research.html`) with buttons to Projects, Tools, and Publications, not a dropdown; it stays highlighted on those sub-pages. There is no About page and no language switcher.
 
 ### Members are a collection, like projects
 
@@ -52,7 +51,7 @@ The site does **not** use `jekyll-sitemap` despite the Gemfile listing — it's 
 
 ## Content tone
 
-Home and About copy intentionally lean playful and self-deprecating to match the `(>_<)` favicon. The members page stays straightforward. Don't carry that tone into home/about, or vice versa.
+Home copy intentionally lean playful and self-deprecating to match the `(>_<)` favicon. The members page stays straightforward. Don't carry that tone into home, or vice versa.
 
 Project pages have no shared template. Open with a paragraph that says what the thing is, then build sections around that project's strongest technical points, with project-specific headings and details checked against the source repo. The old Overview / Key Features / Challenges / What I Learned / Impact skeleton is retired. `description` is both the card text and the hero summary; the card shows the first 6 `tech_stack` items, listed without version numbers. Link sibling projects as `/projects/<name>/`.
 
