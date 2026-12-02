@@ -159,7 +159,7 @@
 
   // Autoplay pauses while the visitor hovers, focuses, or touches the carousel; off for reduced motion.
   const stop = () => clearInterval(timer);
-  const start = () => { if (!reduceMotion) timer = setInterval(() => move(1), 5000); };
+  const start = () => { if (!reduceMotion) timer = setInterval(() => move(1), 10000); };
   const restart = () => { stop(); start(); };
 
   carousel.querySelector('.carousel-prev').addEventListener('click', () => { move(-1); restart(); });
