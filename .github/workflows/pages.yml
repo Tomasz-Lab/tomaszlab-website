@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Friday 11:00 Europe/Warsaw. Cron runs in UTC, so fire at 09:00 and 10:00 and
+  # let the `gate` job pass only the run that is 11:xx in Warsaw (CEST vs CET).
+  schedule:
+    - cron: "0 9 * * 5"
+    - cron: "0 10 * * 5"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +20,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=Europe/Warsaw date +%H)" = "11" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -24,6 +44,16 @@ jobs:
         with:
           ruby-version: '3.2'
           bundler-cache: true
+
+      # Fallback copy of the seminar schedule (the browser reads the sheet live).
+      # Columns B, D, G only, so no emails. Keeps the committed copy if Google is unreachable.
+      - name: Refresh seminar schedule snapshot
+        run: |
+          ID=$(ruby -ryaml -e 'puts YAML.load_file("_config.yml")["seminars_sheet_id"]')
+          curl -fsSG "https://docs.google.com/spreadsheets/d/$ID/gviz/tq" \
+            --data-urlencode "tqx=out:csv" --data-urlencode "tq=select B,D,G" -o /tmp/seminars.csv \
+            && mv /tmp/seminars.csv _data/seminars.csv \
+            || echo "::warning::Could not fetch the seminar sheet; using the committed snapshot."
 
       - id: pages
         uses: actions/configure-pages@v6

@@ -8,41 +8,98 @@ seo:
 
 <section class="home-hero section-space">
   <div class="container hero-shell reveal">
-    <!-- <p class="eyebrow">(&gt;_&lt;)</p> -->
     <h1 class="hero-title">Structural and Functional Genomics</h1>
-    <p class="hero-copy">
-      The human gut microbiome is a complex, diverse and dynamic ecosystem important to health. Primarily, we study it using multi-omics techniques, especially metagenomics. From it, we obtain DNA reads which give us information about the identity and relative proportions of all forms of life inhabiting our gastrointestinal tracts.
-    </p>
 
-    <div class="hero-actions">
-      <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">Browse Projects</a>
-      <a href="{{ '/research/' | relative_url }}" class="btn btn-ghost">Our Research</a>
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p>
+          The human gut microbiome is a complex, diverse and dynamic ecosystem important to health. Primarily, we study it using multi-omics techniques, especially metagenomics. From it, we obtain DNA reads which give us information about the identity and relative proportions of all forms of life inhabiting our gastrointestinal tracts. The dominating view of the microbiome is based on taxonomy (identity) of bacteria and archaea. Similarly, the vast majority of studies to-date focused on a cross-sectional aspect of the microbiome, for example, what differentiates healthy population from the sick in different diseases related to the microbiome. The microbiome health relationships are far-reaching and important – from disorders closely related to the gastrointestinal tract, such as inflammatory bowel disease, to more complex relationships in cancer, mental health, type-1 diabetes, and more.
+        </p>
+        <p>
+          Our work involves method development to predict the function and dynamics of the human microbiome. We use protein structures, functions, and interactions of microbes and microbial proteins to build a structural and functional genomics view of microbiome composition and dynamics. We analyse microbial data to understand how the changes in the microbiome impact human health. Thus, we want to move beyond the population-level studies to personalised solutions. Long-term, we want to develop a multi-scale understanding of the microbiome, from genes, through structures, to functions, and therapies. Structural and Functional Genomics Group is part of <strong>Sano - Centre for Computational Personalised Medicine International Research Foundation</strong>.
+        </p>
+      </div>
+
+      <figure class="intro-figure">
+        <img
+          src="{{ '/assets/images/home/group-photo.jpg' | relative_url }}"
+          alt="The Structural and Functional Genomics Group team in the office"
+          width="1024"
+          height="683"
+        />
+        <figcaption>
+          <strong>Top row (from left to right):</strong> Sylwia Bożek, Adam Sułek, Tomasz Kościółek, Paweł Szczerbiak, Jakub Wojciechowski<br />
+          <strong>Bottom row (from left to right):</strong> Alicja Wojciechowska, Filip Schymik
+        </figcaption>
+      </figure>
     </div>
-
-    <!-- <div class="hero-metrics">
-      <article class="metric-card reveal">
-        <span class="metric-value">0</span>
-        <span class="metric-label">Units catalogued</span>
-      </article>
-      <article class="metric-card reveal">
-        <span class="metric-value">/someday</span>
-        <span class="metric-label">Where the rest live</span>
-      </article>
-      <article class="metric-card reveal">
-        <span class="metric-value">0</span>
-        <span class="metric-label">Live right now, go poke one</span>
-      </article>
-    </div> -->
   </div>
 </section>
 
-<section class="section-space seminars" id="seminars">
+{%- comment -%}
+  Schedule: the browser reads the Google Sheet live (see assets/js/home.js).
+  The build-time snapshot in _data/seminars.csv is the fallback, refreshed by
+  the Pages workflow. Only columns B, D, G are exported (no emails).
+{%- endcomment -%}
+<section
+  class="section-space seminars"
+  id="seminars"
+  data-sheet-id="{{ site.seminars_sheet_id }}"
+>
   <div class="container">
-    <header class="section-head reveal">
-      <p class="eyebrow">Events</p>
-      <h2>Seminars</h2>
-      <p>Upcoming and past talks will be listed here.</p>
-    </header>
-    <p class="seminars-empty reveal">No seminars scheduled yet.</p>
+    <h2 class="seminars-title reveal">TomaszLab Seminars</h2>
+
+    <div class="seminars-grid">
+      <aside class="seminar-panel reveal" aria-label="Seminar schedule">
+        <div class="seminar-panel-inner">
+          <section class="seminar-block seminar-block-upcoming">
+            <h3>Upcoming seminars</h3>
+            <ol class="seminar-list" id="seminars-upcoming"></ol>
+          </section>
+          <section class="seminar-block seminar-block-previous">
+            <h3>Previous Seminars</h3>
+            <ol class="seminar-list" id="seminars-previous" tabindex="0"></ol>
+          </section>
+          <p class="seminar-note">All times are in Europe/Warsaw (CET/CEST).</p>
+          <noscript><p class="seminar-note">Enable JavaScript to see the schedule.</p></noscript>
+        </div>
+      </aside>
+
+      <div class="seminars-side reveal">
+        <div class="seminars-copy">
+          <p>
+            The TomaszLab seminars are fairly small and on the informal side, with about a dozen people attending. Everyone is welcome to attend or give a talk, including people from outside the lab. We work on the microbiome and bring diverse backgrounds, so we enjoy a broad range of bioinformatics topics, from scientific journeys and favorite bacteria to technical deep dives.
+          </p>
+          <p>
+            You can join online using the link below, which stays the same for all seminars, or in person at Czarnowiejska 36, building C5, room 109, 30-054 Kraków. Access to the building requires a card, so please contact <a href="mailto:f.schymik@sanoscience.org">f.schymik@sanoscience.org</a> in advance if you plan to attend in person.
+          </p>
+        </div>
+
+        <div class="hero-actions seminars-actions">
+          <a class="btn btn-primary" href="https://meet.google.com/qfe-ipjt-eej" target="_blank" rel="noopener">Join</a>
+          <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfm7sNYCkpeilaXyk3x83CrhzyYwIjkmgxFsD6mkQoxYKqHfw/viewform" target="_blank" rel="noopener">Book a slot</a>
+        </div>
+
+        <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Seminar photos">
+          <div class="carousel-track" tabindex="0">
+            <figure class="carousel-slide">
+              <img src="{{ '/assets/images/home/seminar-1.jpg' | relative_url }}" alt="Two speakers presenting at a lab seminar" loading="lazy" width="768" height="1024" />
+            </figure>
+            <figure class="carousel-slide">
+              <img src="{{ '/assets/images/home/seminar-2.jpg' | relative_url }}" alt="A speaker presenting results next to a screen" loading="lazy" width="768" height="1024" />
+            </figure>
+            <figure class="carousel-slide">
+              <img src="{{ '/assets/images/home/seminar-3.jpg' | relative_url }}" alt="Attendees at a table with laptops during a seminar" loading="lazy" width="768" height="1024" />
+            </figure>
+          </div>
+          <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
+          <button class="carousel-btn carousel-next" type="button" aria-label="Next photos">&#8250;</button>
+          <div class="carousel-dots" role="group" aria-label="Choose photo"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<script type="application/json" id="seminars-snapshot">{{ site.data.seminars | jsonify | replace: "<", "\u003c" }}</script>
+<script src="{{ '/assets/js/home.js' | relative_url }}"></script>
