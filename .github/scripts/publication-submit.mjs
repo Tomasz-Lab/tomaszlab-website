@@ -100,9 +100,12 @@ async function publish() {
   git('checkout', '-b', branch);
   git('add', `_publications/${slug}.md`);
   git('commit', '-m', `Add publication: ${title}`);
-  git('push', 'origin', `HEAD:refs/heads/${branch}`);
+  git('push', '--force', 'origin', `HEAD:refs/heads/${branch}`); // force so a retry after a failed run can overwrite the branch
 
-  const pr = await api('/pulls', {
+  // Reuse an open PR from an earlier run (an edited issue updates the branch, not a second PR).
+  const owner = repo.split('/')[0];
+  const [open] = await api(`/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
+  const pr = open || await api('/pulls', {
     method: 'POST',
     body: JSON.stringify({
       title: `Add publication: ${title}`.slice(0, 250),
@@ -111,7 +114,7 @@ async function publish() {
       body: `Submitted from #${issue.number} by @${issue.user.login}.\n\nCheck the metadata and the profile links. Merging publishes the entry once the site rebuilds.`,
     }),
   });
-  await comment(`Pull request opened for review: ${pr.html_url}`);
+  await comment(`Pull request ${open ? 'updated' : 'opened'} for review: ${pr.html_url}`);
 }
 
 async function report() {
