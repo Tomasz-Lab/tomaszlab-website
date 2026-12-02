@@ -21,10 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
       - name: Check permission, validate, and write the entry
         id: prepare
         env:
@@ -34,6 +30,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         if: steps.prepare.outputs.ok == 'true'
         with:
+          ruby-version: '3.2'
           bundler-cache: true
 
       - name: Build the site with the new entry
