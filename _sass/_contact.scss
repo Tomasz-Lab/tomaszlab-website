@@ -39,6 +39,12 @@
   overflow-wrap: anywhere;
 }
 
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .contact-list a:not(.contact-directions) {
   color: var(--brand);
   text-decoration: underline;
