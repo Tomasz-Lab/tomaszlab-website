@@ -124,56 +124,70 @@
   }
 
   /* ---------- Photo carousel ---------- */
+  // One photo at a time, cross-faded. A single timer advances it at a fixed interval.
   const carousel = document.querySelector('[data-carousel]');
   if (!carousel) return;
 
-  const track = carousel.querySelector('.carousel-track');
-  const slides = [...track.children];
+  const slides = [...carousel.querySelectorAll('.carousel-slide')];
   const dotsEl = carousel.querySelector('.carousel-dots');
+  const INTERVAL = 10000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
   let timer;
+  let hovering = false;
+  let focused = false;
 
-  const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
-  const maxIndex = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
-  const current = () => Math.min(maxIndex(), Math.round(track.scrollLeft / step()));
-  const goTo = (i) =>
-    track.scrollTo({ left: i * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
-  const move = (dir) => {
-    const next = current() + dir;
-    goTo(next > maxIndex() ? 0 : next < 0 ? maxIndex() : next);
+  const show = (i) => {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((el, n) => {
+      el.classList.toggle('is-active', n === index);
+      el.setAttribute('aria-hidden', String(n !== index));
+    });
+    [...dotsEl.children].forEach((b, n) => b.classList.toggle('is-active', n === index));
   };
 
-  const buildDots = () => {
-    dotsEl.replaceChildren(...Array.from({ length: maxIndex() + 1 }, (_, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'carousel-dot';
-      b.setAttribute('aria-label', `Go to photo ${i + 1}`);
-      b.addEventListener('click', () => { goTo(i); restart(); });
-      return b;
-    }));
-    markDot();
+  // Always clears the old timer first, so timers can never stack up.
+  const schedule = () => {
+    clearInterval(timer);
+    if (!reduceMotion && !hovering && !focused && !document.hidden) {
+      timer = setInterval(() => show(index + 1), INTERVAL);
+    }
   };
-  const markDot = () =>
-    [...dotsEl.children].forEach((b, i) => b.classList.toggle('is-active', i === current()));
+  const go = (i) => { show(i); schedule(); }; // manual change restarts the full interval
 
-  // Autoplay pauses while the visitor hovers, focuses, or touches the carousel; off for reduced motion.
-  const stop = () => clearInterval(timer);
-  const start = () => { if (!reduceMotion) timer = setInterval(() => move(1), 10000); };
-  const restart = () => { stop(); start(); };
-
-  carousel.querySelector('.carousel-prev').addEventListener('click', () => { move(-1); restart(); });
-  carousel.querySelector('.carousel-next').addEventListener('click', () => { move(1); restart(); });
-  track.addEventListener('scroll', () => requestAnimationFrame(markDot), { passive: true });
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { move(-1); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { move(1); e.preventDefault(); }
+  slides.forEach((_, n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carousel-dot';
+    b.setAttribute('aria-label', `Show photo ${n + 1}`);
+    b.addEventListener('click', () => go(n));
+    dotsEl.append(b);
   });
-  ['mouseenter', 'focusin', 'touchstart'].forEach((ev) => carousel.addEventListener(ev, stop, { passive: true }));
-  ['mouseleave', 'focusout', 'touchend'].forEach((ev) => carousel.addEventListener(ev, start, { passive: true }));
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : restart()));
-  window.addEventListener('resize', buildDots);
 
-  buildDots();
-  start();
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => go(index - 1));
+  carousel.querySelector('.carousel-next').addEventListener('click', () => go(index + 1));
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { go(index - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { go(index + 1); e.preventDefault(); }
+  });
+
+  // Swipe on touch screens.
+  let startX = null;
+  carousel.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  carousel.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Pause while hovered or keyboard-focused; resume with a full interval.
+  carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+  carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+  carousel.addEventListener('focusin', (e) => { focused = e.target.matches(':focus-visible'); schedule(); });
+  carousel.addEventListener('focusout', () => { focused = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+
+  show(0);
+  schedule();
 })();
