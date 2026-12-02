@@ -55,10 +55,9 @@ jobs:
             && mv /tmp/seminars.csv _data/seminars.csv \
             || echo "::warning::Could not fetch the seminar sheet; using the committed snapshot."
 
-      - id: pages
-        uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@v6
 
-      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      - run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
 
