@@ -33,6 +33,10 @@ When debugging Google/social cards, check the layout AND [_plugins/og_image.rb](
 
 The header is a Liquid list in [_layouts/default.html](_layouts/default.html): Home, People (`/members/`), Research, Collaborators, Join Our Team, Contact, plus a GitHub icon from `site.github_username`. Research is a landing page (`research.html`) with buttons to Projects, Tools, and Publications, not a dropdown; it stays highlighted on those sub-pages. There is no About page and no language switcher.
 
+### Home seminar schedule
+
+The schedule on the home page comes from a Google Sheet (`seminars_sheet_id` in [_config.yml](_config.yml)), read live in the browser by [assets/js/home.js](assets/js/home.js) through the gviz JSON endpoint, limited to columns B (name), D (title), G (date) so the email column is never downloaded. If that fails, the script uses the build-time snapshot in [_data/seminars.csv](_data/seminars.csv), which the Pages workflow refreshes on every build and every Friday at 11:00 Europe/Warsaw (the `gate` job picks the right UTC cron for CET/CEST). Sorting and the upcoming/previous split happen in the browser against the current Europe/Warsaw time, so seminars move on their own. If someone reorders the sheet's columns, update the `select B,D,G` query in both places.
+
 ### Members are a collection, like projects
 
 `/members/` replaces the old resume page (`/resume/` and `/resume-ko/` redirect there). People are `_members/*.md` with `output: false`, so the bio expands on the members page and a person does not get a URL. `group` is `leader`, `postdoc`, `student`, `staff`, or `alumni`. `sequence` orders people inside a group. `position` is shown for students, staff, and alumni. The markdown body is the bio; alumni cards do not open one. `image` is the portrait (PNG, optional `.webp` sibling via [_includes/image-src.html](_includes/image-src.html)).

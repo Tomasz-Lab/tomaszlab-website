@@ -10,6 +10,10 @@ url: "https://tomasz-lab.github.io"
 
 github_username: Tomasz-Lab
 
+# Google Sheet behind the home-page seminar schedule (view-only link sharing).
+# Read live by assets/js/home.js; snapshotted into _data/seminars.csv by the Pages workflow.
+seminars_sheet_id: 1HQIKSukLZKPvdDuTX_G9lxbqynXn7U1SZhOpo6aC-q8
+
 # Build settings
 markdown: kramdown
 highlighter: rouge

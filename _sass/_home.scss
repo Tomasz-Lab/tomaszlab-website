@@ -110,6 +110,52 @@
   font-size: 1.05rem;
 }
 
-.seminars-empty {
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.intro-text p {
+  margin: 0 0 1rem;
   color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.intro-text p:last-child {
+  margin-bottom: 0;
+}
+
+.intro-text strong {
+  color: var(--ink);
+}
+
+.intro-figure {
+  margin: 0;
+}
+
+.intro-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.intro-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.intro-figure figcaption strong {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+  }
 }

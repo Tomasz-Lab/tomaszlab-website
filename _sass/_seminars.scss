@@ -1,0 +1,215 @@
+.seminars {
+  padding-top: 2rem;
+}
+
+.seminars-title {
+  margin: 0 0 1.6rem;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.seminars-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+/* Schedule panel. The inner box is absolutely positioned so the (long) list
+   never stretches the row: the right column sets the height and the lists scroll. */
+.seminar-panel {
+  position: relative;
+  min-height: 30rem;
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-soft);
+}
+
+.seminar-panel-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.4rem 1rem;
+}
+
+.seminar-block h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  color: var(--brand);
+}
+
+.seminar-block-upcoming {
+  flex: 0 1 auto;
+  max-height: 45%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-bottom: 1.1rem;
+}
+
+.seminar-block-previous {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.seminar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.6rem 0 0;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+
+.seminar-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(26, 35, 50, 0.08);
+}
+
+.seminar-list li:last-child {
+  border-bottom: 0;
+}
+
+.seminar-date {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.seminar-what {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+
+.seminar-empty {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.seminar-note {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.seminars-side > p,
+.seminars-copy p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+}
+
+.seminars-copy a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.seminars-actions {
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+/* Photo carousel: native scroll-snap, driven by buttons/dots/autoplay in home.js. */
+.carousel {
+  position: relative;
+  --per-view: 2;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 0.9rem;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 calc(100% / var(--per-view));
+  margin: 0;
+  padding: 0 0.25rem;
+  scroll-snap-align: start;
+}
+
+.carousel-slide img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 0.7rem;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: calc(50% - 1.2rem);
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.carousel-btn:hover {
+  background: #fff;
+}
+
+.carousel-prev {
+  left: 0.6rem;
+}
+
+.carousel-next {
+  right: 0.6rem;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.carousel-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(26, 35, 50, 0.22);
+  cursor: pointer;
+}
+
+.carousel-dot.is-active {
+  background: var(--brand);
+}
+
+@media (max-width: 900px) {
+  .seminars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seminar-panel {
+    height: 34rem;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .carousel {
+    --per-view: 1;
+  }
+}
