@@ -8,7 +8,10 @@ Jekyll site for [Tomasz-Lab/lab-website](https://github.com/Tomasz-Lab/tomaszlab
 .
 ├── index.html               # Home: hero + project catalogue
 ├── research.html            # Research landing page: Projects / Tools / Publications
-├── tools.html  publications.html  collaborators.html  join.html  contact.html
+├── tools.html  collaborators.html  join.html  contact.html
+├── publications.html        # Publication list (newest first)
+├── publications/submit.html # Contributor form (opens a GitHub issue)
+├── _publications/           # One Markdown file per paper
 ├── blog.html                # Project index (permalink /projects/)
 ├── members.html             # Lab members
 ├── _members/                # One Markdown file per person

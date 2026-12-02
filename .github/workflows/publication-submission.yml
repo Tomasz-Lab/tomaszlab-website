@@ -1,0 +1,53 @@
+name: Publication submission
+
+# Issues opened by publications/submit.html carry a JSON entry; this turns one into a pull request.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: publication-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: contains(github.event.issue.body, '<!-- publication-submission -->')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check permission, validate, and write the entry
+        id: prepare
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/publication-submit.mjs prepare
+
+      - uses: ruby/setup-ruby@v1
+        if: steps.prepare.outputs.ok == 'true'
+        with:
+          bundler-cache: true
+
+      - name: Build the site with the new entry
+        if: steps.prepare.outputs.ok == 'true'
+        run: bundle exec jekyll build -d /tmp/site-check
+
+      - name: Commit, push, and open the pull request
+        if: steps.prepare.outputs.ok == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/publication-submit.mjs publish
+
+      - name: Report a failure on the issue
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/publication-submit.mjs report

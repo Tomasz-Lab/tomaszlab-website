@@ -9,6 +9,7 @@ baseurl: "/tomaszlab-website"
 url: "https://tomasz-lab.github.io"
 
 github_username: Tomasz-Lab
+github_repo: tomaszlab-website
 
 # Google Sheet behind the home-page seminar schedule (view-only link sharing).
 # Read live by assets/js/home.js; snapshotted into _data/seminars.csv by the Pages workflow.
@@ -31,6 +32,9 @@ collections:
   # People on /members/. output is false: the bio expands on that page,
   # so a member file does not get its own URL.
   members:
+    output: false
+  # Papers on /publications/ and on linked member profiles. No page of their own.
+  publications:
     output: false
 
 # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to disable.

@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /assets/data/people.json
+---
+{%- assign people = site.members | sort: "name" -%}
+[{% for m in people %}{% unless forloop.first %},{% endunless %}{"slug":{{ m.slug | jsonify }},"name":{{ m.name | jsonify }},"group":{{ m.group | jsonify }}}{% endfor %}]

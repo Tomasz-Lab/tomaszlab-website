@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /assets/data/publications.json
+---
+[{% for pub in site.publications %}{% unless forloop.first %},{% endunless %}{"slug":{{ pub.slug | jsonify }},"title":{{ pub.title | jsonify }},"pmid":{{ pub.pmid | default: "" | jsonify }},"doi":{{ pub.doi | default: "" | jsonify }}}{% endfor %}]

@@ -1,0 +1,94 @@
+---
+layout: default
+title: Submit a publication
+description: "Propose a publication for the Publications page. For group members with write access to the repository."
+permalink: /publications/submit/
+---
+
+<section class="section-space">
+  <div class="container narrow">
+    <header class="section-head reveal">
+      <p class="eyebrow">Publications</p>
+      <h1>Submit a publication</h1>
+      <p>Import a paper from PubMed, check it, and send it for review. You need a GitHub account with write access to this repository.</p>
+    </header>
+
+    <ol class="pub-steps reveal">
+      <li>Paste a PubMed link or PMID and import it, or fill in the details by hand for papers outside PubMed.</li>
+      <li>Check the title, date, DOI and abstract, and remove or add authors so the list matches the paper.</li>
+      <li>Tick the People and Alumni who are authors, then confirm which author each one is.</li>
+      <li>Submit. GitHub opens an issue, a bot opens a pull request and posts its link on the issue, and the entry is published once the pull request is merged.</li>
+    </ol>
+
+    <p class="pub-help reveal">To correct an existing entry, use “Suggest a correction” under it on the Publications page. That opens the entry file on GitHub, and the change goes through a pull request too.</p>
+
+    <form
+      class="pub-form reveal"
+      id="pub-form"
+      novalidate
+      data-repo="{{ site.github_username }}/{{ site.github_repo }}"
+      data-people="{{ '/assets/data/people.json' | relative_url }}"
+      data-publications="{{ '/assets/data/publications.json' | relative_url }}"
+    >
+      <fieldset>
+        <legend>1. Import from PubMed</legend>
+        <div class="pub-row">
+          <label>
+            PubMed URL or PMID
+            <input id="pub-import" type="text" placeholder="https://pubmed.ncbi.nlm.nih.gov/38000000/ or 38000000" />
+          </label>
+          <button class="btn btn-ghost" type="button" id="pub-import-btn">Import</button>
+        </div>
+        <p class="pub-status" id="pub-import-status" role="status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Check the details</legend>
+        <p class="pub-warning" id="pub-duplicate" hidden></p>
+        <label>
+          Title
+          <input type="text" data-field="title" required />
+        </label>
+        <label>
+          Date (YYYY, YYYY-MM or YYYY-MM-DD)
+          <input type="text" data-field="date" placeholder="2026-11-05" />
+        </label>
+        <label>
+          DOI
+          <input type="text" data-field="doi" placeholder="10.1234/example" />
+        </label>
+        <label>
+          PMID
+          <input type="text" data-field="pmid" placeholder="38000000" inputmode="numeric" />
+        </label>
+        <label>
+          Abstract (optional)
+          <textarea data-field="abstract"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Authors, in order</legend>
+        <ol class="pub-author-list" id="pub-authors"></ol>
+        <button class="btn btn-ghost btn-sm" type="button" id="pub-add-author">Add author</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. People from the group</legend>
+        <label for="pub-people-search">Search People and Alumni</label>
+        <input id="pub-people-search" type="search" />
+        <ul class="pub-people" id="pub-people"></ul>
+        <h3 class="pub-link-heading">Which author is each person?</h3>
+        <ul class="pub-link-list" id="pub-links"></ul>
+      </fieldset>
+
+      <div class="pub-submit">
+        <button class="btn btn-primary" type="submit" id="pub-submit-btn">Submit for review</button>
+        <button class="btn btn-ghost" type="button" id="pub-clear">Clear form</button>
+      </div>
+      <p class="pub-status" id="pub-submit-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/publication-form.js' | relative_url }}"></script>
