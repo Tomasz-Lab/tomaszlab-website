@@ -3,10 +3,9 @@ title: Structural and Functional Genomics Group
 email: t.kosciolek@sanoscience.org
 description: >-
   Structural and Functional Genomics Lab
-# Project site: https://Tomasz-Lab.github.io/tomaszlab-website/
-# The Pages workflow overrides baseurl with the live base path.
-baseurl: "/tomaszlab-website"
-url: "https://tomasz-lab.github.io"
+# Custom domain (set in repo Settings -> Pages), served from the root, so no baseurl.
+baseurl: ""
+url: "https://tomaszlab.org"
 
 github_username: Tomasz-Lab
 github_repo: tomaszlab-website

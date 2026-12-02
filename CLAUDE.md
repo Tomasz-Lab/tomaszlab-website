@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Lab website for rund0wn/lab-website, published at https://rund0wn.github.io/lab-website/. Jekyll static site deployed to GitHub Pages from `main` via [.github/workflows/pages.yml](.github/workflows/pages.yml). Sample content is still the zeikar.github.io template. No custom domain. No JS/Node toolchain. No test suite.
+Lab website for Tomasz-Lab/tomaszlab-website, published at https://tomaszlab.org/ (custom domain set in repo Settings → Pages, served from the root, so `baseurl` is empty). Jekyll static site deployed to GitHub Pages from `main` via [.github/workflows/pages.yml](.github/workflows/pages.yml). Sample content is still the zeikar.github.io template. No JS/Node toolchain. No test suite. If the domain is ever removed, set `url` and `baseurl` in [_config.yml](_config.yml) back to the github.io project path, or the CSS and JS paths break.
 
 ## Commands
 
