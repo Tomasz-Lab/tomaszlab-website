@@ -50,22 +50,15 @@ seo:
     <h2 class="seminars-title reveal">TomaszLab Seminars</h2>
 
     <div class="seminars-grid">
-      <aside class="seminar-panel reveal" aria-label="Seminar schedule">
-        <div class="seminar-panel-inner">
-          <div class="seminar-scroll" tabindex="0" role="region" aria-label="Seminar list, scrollable">
-            <section class="seminar-block">
-              <h3>Upcoming seminars</h3>
-              <ol class="seminar-list" id="seminars-upcoming"></ol>
-            </section>
-            <section class="seminar-block">
-              <h3>Previous Seminars</h3>
-              <ol class="seminar-list" id="seminars-previous"></ol>
-            </section>
-          </div>
-          <p class="seminar-note">All times are in Europe/Warsaw (CET/CEST).</p>
-          <noscript><p class="seminar-note">Enable JavaScript to see the schedule.</p></noscript>
+      {%- comment -%} Four direct grid children; DOM order is also the mobile order. {%- endcomment -%}
+      <section class="seminar-card seminar-card--upcoming reveal" aria-label="Upcoming seminars">
+        <div class="seminar-scroll" tabindex="0" role="region" aria-label="Upcoming seminars, scrollable">
+          <h3>Upcoming seminars</h3>
+          <ol class="seminar-list" id="seminars-upcoming"></ol>
         </div>
-      </aside>
+        <p class="seminar-note">All times are in Europe/Warsaw (CET/CEST).</p>
+        <noscript><p class="seminar-note">Enable JavaScript to see the schedule.</p></noscript>
+      </section>
 
       <div class="seminars-side reveal">
         <div class="seminars-copy">
@@ -81,23 +74,30 @@ seo:
           <a class="btn btn-primary" href="https://meet.google.com/qfe-ipjt-eej" target="_blank" rel="noopener">Join</a>
           <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfm7sNYCkpeilaXyk3x83CrhzyYwIjkmgxFsD6mkQoxYKqHfw/viewform" target="_blank" rel="noopener">Book a slot</a>
         </div>
+      </div>
 
-        <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Seminar photos" tabindex="0">
-          <div class="carousel-track">
-            <figure class="carousel-slide" aria-hidden="true">
-              <img src="{{ '/assets/images/home/seminar-1.jpg' | relative_url }}" alt="Two speakers presenting at a lab seminar" style="object-position: 50% 48%" loading="lazy" width="768" height="1024" />
-            </figure>
-            <figure class="carousel-slide" aria-hidden="true">
-              <img src="{{ '/assets/images/home/seminar-2.jpg' | relative_url }}" alt="A speaker presenting results next to a screen" style="object-position: 50% 52%" loading="lazy" width="768" height="1024" />
-            </figure>
-            <figure class="carousel-slide" aria-hidden="true">
-              <img src="{{ '/assets/images/home/seminar-3.jpg' | relative_url }}" alt="Attendees at a table with laptops during a seminar" style="object-position: 50% 62%" loading="lazy" width="768" height="1024" />
-            </figure>
-          </div>
-          <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
-          <button class="carousel-btn carousel-next" type="button" aria-label="Next photos">&#8250;</button>
-          <div class="carousel-dots" role="group" aria-label="Choose photo"></div>
+      <section class="seminar-card seminar-card--previous reveal" aria-label="Previous seminars">
+        <div class="seminar-scroll" tabindex="0" role="region" aria-label="Previous seminars, scrollable">
+          <h3>Previous seminars</h3>
+          <ol class="seminar-list" id="seminars-previous"></ol>
         </div>
+      </section>
+
+      <div class="carousel reveal" data-carousel role="region" aria-roledescription="carousel" aria-label="Seminar photos" tabindex="0">
+        <div class="carousel-track">
+          <figure class="carousel-slide" aria-hidden="true">
+            <img src="{{ '/assets/images/home/seminar-1.jpg' | relative_url }}" alt="Two speakers presenting at a lab seminar" loading="lazy" width="768" height="1024" />
+          </figure>
+          <figure class="carousel-slide" aria-hidden="true">
+            <img src="{{ '/assets/images/home/seminar-2.jpg' | relative_url }}" alt="A speaker presenting results next to a screen" loading="lazy" width="768" height="1024" />
+          </figure>
+          <figure class="carousel-slide" aria-hidden="true">
+            <img src="{{ '/assets/images/home/seminar-3.jpg' | relative_url }}" alt="Attendees at a table with laptops during a seminar" loading="lazy" width="768" height="1024" />
+          </figure>
+        </div>
+        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
+        <button class="carousel-btn carousel-next" type="button" aria-label="Next photos">&#8250;</button>
+        <div class="carousel-dots" role="group" aria-label="Choose photo"></div>
       </div>
     </div>
   </div>

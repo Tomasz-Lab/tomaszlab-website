@@ -2,6 +2,12 @@
   padding-top: 2rem;
 }
 
+/* Wider than the default container on the home page (nav keeps its own width). */
+.home-hero .container,
+.seminars .container {
+  width: min(1360px, calc(100% - 2rem));
+}
+
 .seminars-title {
   margin: 0 0 1.6rem;
   font-family: "Roboto", system-ui, sans-serif;
@@ -10,41 +16,43 @@
   letter-spacing: -0.015em;
 }
 
+/* 2x2 on desktop: schedule | description, previous | gallery. DOM order is the mobile order. */
 .seminars-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   align-items: stretch;
 }
 
-/* Schedule panel: as tall as the right column, the whole list scrolls inside it. The inner box is
-   absolutely positioned so the (long) list never stretches the row. */
-.seminar-panel {
-  position: relative;
-  min-height: 24rem;
+/* Schedule cards. The previous card has a fixed height and the gallery stretches to match it. */
+.seminar-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.4rem 0.4rem 0.8rem 1.4rem;
   border: 1px solid rgba(26, 35, 50, 0.14);
   border-radius: 1.25rem;
   background: #fdfcfb;
   box-shadow: var(--shadow-soft);
 }
 
-.seminar-panel-inner {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0.4rem 0.4rem 0.8rem 1.4rem;
+.seminar-card--previous {
+  height: clamp(26rem, 32vw, 34rem);
 }
 
 .seminar-scroll {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   padding-right: 1rem;
   scrollbar-width: thin;
 }
 
-.seminar-block h3 {
+.seminar-card--upcoming .seminar-scroll {
+  max-height: 24rem;
+}
+
+.seminar-scroll h3 {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -53,10 +61,6 @@
   font-size: 1.05rem;
   color: var(--brand);
   background: #fdfcfb;
-}
-
-.seminar-block + .seminar-block h3 {
-  margin-top: 0.6rem;
 }
 
 .seminar-list {
@@ -74,14 +78,30 @@
   border-bottom: 0;
 }
 
-.seminar-date {
+/* Line 1: date and time | speaker. Line 2: title. Each part wraps as a unit on narrow screens. */
+.seminar-head {
   display: block;
-  font-weight: 700;
   font-size: 0.95rem;
+}
+
+.seminar-date {
+  display: inline-block;
+  font-weight: 700;
+}
+
+.seminar-name {
+  display: inline-block;
+  font-weight: 600;
+}
+
+.seminar-sep {
+  margin: 0 0.35em;
+  color: var(--ink-soft);
 }
 
 .seminar-what {
   display: block;
+  margin-top: 0.1rem;
   color: var(--ink-soft);
   font-size: 0.93rem;
   overflow-wrap: anywhere;
@@ -98,10 +118,11 @@
   color: var(--ink-soft);
 }
 
-.seminars-side > p,
 .seminars-copy p {
   margin: 0 0 1rem;
   color: var(--ink-soft);
+  text-align: justify;
+  hyphens: auto;
 }
 
 .seminars-copy a {
@@ -112,20 +133,24 @@
 
 .seminars-actions {
   justify-content: center;
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 0;
 }
 
-/* Photo carousel: one photo at a time, cross-faded (see home.js). It is the last thing in
-   the right column, so the schedule panel (which stretches to the row) ends level with it. */
+/* Photo carousel: one whole photo at a time (never cropped), cross-faded (see home.js).
+   It is a grid item in the second row, so it stretches to the height of the previous card. */
 .carousel {
   position: relative;
-  border-radius: 0.9rem;
+  min-height: 20rem;
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-radius: 1.25rem;
+  background: #ece8e3;
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
 }
 
 .carousel-track {
-  position: relative;
-  aspect-ratio: 2 / 1;
+  position: absolute;
+  inset: 0;
 }
 
 .carousel-slide {
@@ -143,7 +168,7 @@
 .carousel-slide img {
   width: 100%;
   height: 100%; /* overrides the height attribute */
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .carousel-btn {
@@ -212,14 +237,11 @@
     grid-template-columns: 1fr;
   }
 
-  .seminar-panel {
+  .seminar-card--previous {
     height: 26rem;
-    min-height: 0;
   }
-}
 
-@media (max-width: 520px) {
-  .carousel-track {
-    aspect-ratio: 16 / 9;
+  .carousel {
+    height: 30rem; /* no row to stretch to in one column */
   }
 }
