@@ -17,14 +17,15 @@
   align-items: stretch;
 }
 
-/* Schedule panel. The inner box is absolutely positioned so the (long) list
-   never stretches the row: the right column sets the height and the lists scroll. */
+/* Schedule panel: capped height, the whole list scrolls inside it. The inner box is
+   absolutely positioned so the (long) list never stretches the row. */
 .seminar-panel {
   position: relative;
-  min-height: 30rem;
+  min-height: 22rem;
+  max-height: 28rem;
   border: 1px solid rgba(26, 35, 50, 0.14);
   border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: #fdfcfb;
   box-shadow: var(--shadow-soft);
 }
 
@@ -33,38 +34,36 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.4rem 1rem;
+  padding: 0.4rem 0.4rem 0.8rem 1.4rem;
+}
+
+.seminar-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 1rem;
+  scrollbar-width: thin;
 }
 
 .seminar-block h3 {
-  margin: 0 0 0.6rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.9rem 0 0.5rem;
   font-size: 1.05rem;
   color: var(--brand);
+  background: #fdfcfb;
 }
 
-.seminar-block-upcoming {
-  flex: 0 1 auto;
-  max-height: 45%;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  margin-bottom: 1.1rem;
-}
-
-.seminar-block-previous {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
+.seminar-block + .seminar-block h3 {
+  margin-top: 0.6rem;
 }
 
 .seminar-list {
   list-style: none;
   margin: 0;
-  padding: 0 0.6rem 0 0;
-  overflow-y: auto;
-  min-height: 0;
-  scrollbar-width: thin;
+  padding: 0;
 }
 
 .seminar-list li {
@@ -95,7 +94,7 @@
 }
 
 .seminar-note {
-  margin: 0.8rem 0 0;
+  margin: 0.6rem 1rem 0 0;
   font-size: 0.8rem;
   color: var(--ink-soft);
 }
@@ -117,10 +116,10 @@
   margin: 1.5rem 0;
 }
 
-/* Photo carousel: native scroll-snap, driven by buttons/dots/autoplay in home.js. */
+/* Photo carousel: one photo at a time in a short landscape frame. Native scroll-snap,
+   driven by buttons/dots/autoplay in home.js. */
 .carousel {
   position: relative;
-  --per-view: 2;
 }
 
 .carousel-track {
@@ -136,22 +135,22 @@
 }
 
 .carousel-slide {
-  flex: 0 0 calc(100% / var(--per-view));
+  flex: 0 0 100%;
   margin: 0;
-  padding: 0 0.25rem;
   scroll-snap-align: start;
 }
 
 .carousel-slide img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: auto; /* the height attribute would otherwise override aspect-ratio */
+  aspect-ratio: 5 / 2;
   object-fit: cover;
-  border-radius: 0.7rem;
+  border-radius: 0.9rem;
 }
 
 .carousel-btn {
   position: absolute;
-  top: calc(50% - 1.2rem);
+  top: calc(50% - 1.2rem - 0.8rem);
   width: 2.4rem;
   height: 2.4rem;
   border: 0;
@@ -203,13 +202,13 @@
   }
 
   .seminar-panel {
-    height: 34rem;
+    height: 24rem;
     min-height: 0;
   }
 }
 
 @media (max-width: 520px) {
-  .carousel {
-    --per-view: 1;
+  .carousel-slide img {
+    aspect-ratio: 16 / 9;
   }
 }

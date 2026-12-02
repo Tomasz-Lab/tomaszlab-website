@@ -52,14 +52,16 @@ seo:
     <div class="seminars-grid">
       <aside class="seminar-panel reveal" aria-label="Seminar schedule">
         <div class="seminar-panel-inner">
-          <section class="seminar-block seminar-block-upcoming">
-            <h3>Upcoming seminars</h3>
-            <ol class="seminar-list" id="seminars-upcoming"></ol>
-          </section>
-          <section class="seminar-block seminar-block-previous">
-            <h3>Previous Seminars</h3>
-            <ol class="seminar-list" id="seminars-previous" tabindex="0"></ol>
-          </section>
+          <div class="seminar-scroll" tabindex="0" role="region" aria-label="Seminar list, scrollable">
+            <section class="seminar-block">
+              <h3>Upcoming seminars</h3>
+              <ol class="seminar-list" id="seminars-upcoming"></ol>
+            </section>
+            <section class="seminar-block">
+              <h3>Previous Seminars</h3>
+              <ol class="seminar-list" id="seminars-previous"></ol>
+            </section>
+          </div>
           <p class="seminar-note">All times are in Europe/Warsaw (CET/CEST).</p>
           <noscript><p class="seminar-note">Enable JavaScript to see the schedule.</p></noscript>
         </div>
@@ -83,13 +85,13 @@ seo:
         <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Seminar photos">
           <div class="carousel-track" tabindex="0">
             <figure class="carousel-slide">
-              <img src="{{ '/assets/images/home/seminar-1.jpg' | relative_url }}" alt="Two speakers presenting at a lab seminar" loading="lazy" width="768" height="1024" />
+              <img src="{{ '/assets/images/home/seminar-1.jpg' | relative_url }}" alt="Two speakers presenting at a lab seminar" style="object-position: 50% 48%" loading="lazy" width="768" height="1024" />
             </figure>
             <figure class="carousel-slide">
-              <img src="{{ '/assets/images/home/seminar-2.jpg' | relative_url }}" alt="A speaker presenting results next to a screen" loading="lazy" width="768" height="1024" />
+              <img src="{{ '/assets/images/home/seminar-2.jpg' | relative_url }}" alt="A speaker presenting results next to a screen" style="object-position: 50% 52%" loading="lazy" width="768" height="1024" />
             </figure>
             <figure class="carousel-slide">
-              <img src="{{ '/assets/images/home/seminar-3.jpg' | relative_url }}" alt="Attendees at a table with laptops during a seminar" loading="lazy" width="768" height="1024" />
+              <img src="{{ '/assets/images/home/seminar-3.jpg' | relative_url }}" alt="Attendees at a table with laptops during a seminar" style="object-position: 50% 62%" loading="lazy" width="768" height="1024" />
             </figure>
           </div>
           <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
