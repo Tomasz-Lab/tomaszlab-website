@@ -37,6 +37,10 @@ The header is a Liquid list in [_layouts/default.html](_layouts/default.html): H
 
 The schedule on the home page comes from a Google Sheet (`seminars_sheet_id` in [_config.yml](_config.yml)), read live in the browser by [assets/js/home.js](assets/js/home.js) through the gviz JSON endpoint, limited to columns B (name), D (title), G (date) so the email column is never downloaded. If that fails, the script uses the build-time snapshot in [_data/seminars.csv](_data/seminars.csv), which the Pages workflow refreshes on every build and every Friday at 11:00 Europe/Warsaw (the `gate` job picks the right UTC cron for CET/CEST). Sorting and the upcoming/previous split happen in the browser against the current Europe/Warsaw time, so seminars move on their own. If someone reorders the sheet's columns, update the `select B,D,G` query in both places.
 
+### Join Our Team content is data
+
+[join.html](join.html) renders one collapsed `<details>` per entry in [_data/positions.yml](_data/positions.yml) (`id`, `title`, `description`, `positions` with `title` and optional `url`). An empty or missing `positions` list shows "No open positions at the moment."; the description stays visible either way. `id` doubles as an anchor, and the hash handler in [assets/js/main.js](assets/js/main.js) opens a `<details>` whose id matches the URL hash.
+
 ### Publications are a collection, filled by a GitHub Action
 
 Each paper is `_publications/<slug>.md`, `output: false`. Front matter: `title`, `authors` (ordered list of `name` and optional `person`), `pub_date` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), optional `doi`, `pmid`, `abstract`. Use `pub_date`, not `date`: Jekyll reserves `date` on collection documents and rejects partial dates. `person` is a member file name (slug), so keep member file names stable. Renaming a member's `name` is safe; renaming the file breaks links, and the build fails on a link to a missing person.

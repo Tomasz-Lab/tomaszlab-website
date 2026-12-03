@@ -1,0 +1,38 @@
+# Join Our Team page (join.html). One entry per expandable section, shown in this order.
+#
+#   id           anchor, so /join/#phd-students opens that section
+#   title        section heading
+#   description  guidance shown when the section is open (Markdown allowed)
+#   positions    open positions; each has a `title` and an optional `url`
+#
+# To announce a position, add it under `positions`, for example:
+#
+#   positions:
+#     - title: "PhD position in protein function prediction"
+#       url: "https://example.org/job-123"
+#
+# Leave `positions: []` (or remove the key) when nothing is open; the page then says
+# "No open positions at the moment." and still shows the description.
+
+- id: students
+  title: Students
+  description: >-
+    We welcome motivated students interested in research projects, particularly those seeking
+    supervision for their master’s thesis. Please include your availability, a brief summary of
+    your academic background, and a short explanation of why you are interested in our research.
+  positions: []
+
+- id: phd-students
+  title: PhD Students
+  description: >-
+    We welcome enquiries from prospective PhD students interested in joining our lab. Please send
+    your CV and a short statement describing your research interests and how they relate to our work.
+  positions: []
+
+- id: postdoctoral-researchers
+  title: Postdoctoral Researchers
+  description: >-
+    If you are interested in joining us as a postdoctoral researcher, please send your CV, contact
+    details for references, and a one-page statement describing your research interests and the
+    work you would like to pursue in our lab.
+  positions: []

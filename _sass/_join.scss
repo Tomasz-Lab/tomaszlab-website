@@ -1,0 +1,83 @@
+/* Join Our Team: collapsed sections, content from _data/positions.yml. */
+.join-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.join-item {
+  border: 1px solid rgba(26, 35, 50, 0.1);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: 5.5rem;
+}
+
+.join-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  list-style: none;
+  cursor: pointer;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.join-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron that turns when the section opens. */
+.join-item summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.join-item[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.join-item summary:focus-visible {
+  outline: 3px solid rgba(140, 47, 57, 0.45);
+  outline-offset: -3px;
+  border-radius: 1.1rem;
+}
+
+.join-body {
+  padding: 0 1.4rem 1.3rem;
+  color: var(--ink-soft);
+}
+
+.join-body p {
+  margin: 0;
+}
+
+.join-body h3 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 1rem;
+  color: var(--brand);
+}
+
+.join-positions {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.join-positions a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.join-body .join-empty {
+  font-style: italic;
+}

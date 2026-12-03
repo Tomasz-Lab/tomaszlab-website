@@ -8,11 +8,30 @@ permalink: /join/
 <section class="section-space">
   <div class="container narrow">
     <header class="section-head reveal">
-      <p class="eyebrow">Opportunities</p>
       <h1>Join Our Team</h1>
       <p>Open positions and how to get in touch.</p>
     </header>
 
-    <p class="reveal">No open positions are listed right now. If you are interested in working with us, please <a href="{{ '/contact/' | relative_url }}">get in touch</a>.</p>
+    {%- comment -%} Text and position links live in _data/positions.yml. {%- endcomment -%}
+    <div class="join-list reveal">
+      {%- for group in site.data.positions %}
+      <details class="join-item" id="{{ group.id }}">
+        <summary>{{ group.title }}</summary>
+        <div class="join-body">
+          {{ group.description | markdownify }}
+          <h3>Current open positions</h3>
+          {%- if group.positions and group.positions.size > 0 %}
+          <ul class="join-positions">
+            {%- for p in group.positions %}
+            <li>{% if p.url %}<a href="{{ p.url }}"{% if p.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</li>
+            {%- endfor %}
+          </ul>
+          {%- else %}
+          <p class="join-empty">No open positions at the moment.</p>
+          {%- endif %}
+        </div>
+      </details>
+      {%- endfor %}
+    </div>
   </div>
 </section>
