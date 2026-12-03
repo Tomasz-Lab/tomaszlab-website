@@ -1,6 +1,8 @@
 # Papers the weekly sync (.github/scripts/publication-sync.mjs) must not propose again.
-# Add a DOI or an OpenAlex id (W...) per line, for example:
+# One DOI or OpenAlex id (W...) per line, for example:
 #
 #   - "10.1234/example"
 #   - "W1234567890"
-[]
+#
+# "Reply to: Caution Regarding the Specificities of Pan-Cancer Microbial Structure"
+- "10.1101/2023.02.10.528049"
