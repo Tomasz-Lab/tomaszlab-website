@@ -11,26 +11,65 @@
   font-size: 0.9rem;
 }
 
+/* One widget per kind (publications, preprints, datasets), styled like the home-page seminar cards:
+   the list scrolls inside the card and its heading stays at the top. */
+.pub-card {
+  padding: 0.4rem 0.4rem 0.8rem 1.4rem;
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-radius: 1.25rem;
+  background: #fdfcfb;
+  box-shadow: var(--shadow-soft);
+}
+
+.pub-card + .pub-card {
+  margin-top: 1.5rem;
+}
+
+.pub-scroll {
+  max-height: min(70vh, 38rem);
+  overflow-y: auto;
+  padding-right: 1rem;
+  scrollbar-width: thin;
+}
+
+.pub-group-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.9rem 0 0.5rem;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 1.05rem;
+  color: var(--brand);
+  background: #fdfcfb;
+}
+
+.pub-count {
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
 .pub-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 1rem;
 }
 
 .pub {
-  padding: 1.3rem 1.5rem;
-  border: 1px solid rgba(26, 35, 50, 0.1);
-  border-radius: 1.1rem;
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow-soft);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(26, 35, 50, 0.08);
+}
+
+.pub:last-child {
+  border-bottom: 0;
 }
 
 .pub-title {
   margin: 0;
   font-family: "Roboto", system-ui, sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   line-height: 1.3;
 }
 

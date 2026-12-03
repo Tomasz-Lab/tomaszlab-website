@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 const [mode] = process.argv.slice(2);
 const STATE_FILE = '/tmp/publication-sync.json';
 const BRANCH = 'publication-sync';
-const SKIP_TYPES = new Set(['paratext', 'peer-review', 'erratum']);
+const SKIP_TYPES = new Set(['paratext', 'peer-review', 'erratum', 'retraction', 'correction']);
+const KIND = { preprint: 'preprint', dataset: 'dataset' }; // every other OpenAlex type is listed as an article
 
 const q = JSON.stringify; // JSON strings are valid YAML double-quoted scalars
 const output = (k, v) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
@@ -57,7 +58,7 @@ async function sync() {
   for (let cursor = '*'; cursor; ) {
     const p = new URLSearchParams({
       filter: `author.orcid:${[...byOrcid.keys()].join('|')}`, 'per-page': '200', cursor,
-      select: 'id,doi,title,publication_date,type,ids,authorships,abstract_inverted_index',
+      select: 'id,doi,title,publication_date,type,is_retracted,ids,authorships,abstract_inverted_index,primary_location',
     });
     if (process.env.OPENALEX_API_KEY) p.set('api_key', process.env.OPENALEX_API_KEY);
     const res = await fetch(`https://api.openalex.org/works?${p}`);
@@ -78,7 +79,8 @@ async function sync() {
     const pmid = /(\d+)\/?$/.exec(w.ids?.pmid || '')?.[1] || '';
     const wid = w.id.replace('https://openalex.org/', '');
     const date = w.publication_date || '';
-    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || SKIP_TYPES.has(w.type)) continue;
+    const venue = clean(w.primary_location?.source?.display_name || '');
+    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || SKIP_TYPES.has(w.type) || w.is_retracted) continue;
     if (ignored.has(wid.toLowerCase()) || (doi && ignored.has(doi))) continue;
     if ((doi && have.doi.has(doi)) || (pmid && have.pmid.has(pmid)) || have.title.has(norm(title))) continue;
 
@@ -112,6 +114,8 @@ async function sync() {
       'authors:',
       ...authors.flatMap((a) => [`  - name: ${q(a.name)}`, ...(a.person ? [`    person: ${q(a.person)}`] : [])]),
       `pub_date: ${q(date)}`,
+      `kind: ${q(KIND[w.type] || 'article')}`,
+      ...(venue ? [`venue: ${q(venue)}`] : []),
       ...(doi ? [`doi: ${q(doi)}`] : []),
       ...(pmid ? [`pmid: ${q(pmid)}`] : []),
       ...(abstract ? [`abstract: ${q(abstract)}`] : []),

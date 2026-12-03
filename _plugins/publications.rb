@@ -7,6 +7,7 @@ Jekyll::Hooks.register :site, :post_read do |site|
     pub.data["pub_date"] = pub.data["pub_date"].to_s[0, 10]
     y, m, d = pub.data["pub_date"].split("-")
     pub.data["sort_key"] = [y, m || "00", d || "00"].join("-")
+    pub.data["kind"] ||= "article" # article, preprint or dataset; the page groups on this
 
     (pub.data["authors"] || []).each do |a|
       a["person"] = nil if a["person"].to_s.empty?
