@@ -13,6 +13,14 @@ const KIND = { preprint: 'preprint', dataset: 'dataset' }; // every other OpenAl
 const q = JSON.stringify; // JSON strings are valid YAML double-quoted scalars
 const output = (k, v) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const oa = async (path, params = {}) => { // OpenAlex GET with the optional API key
+  const u = new URL(`https://api.openalex.org${path}`);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  if (process.env.OPENALEX_API_KEY) u.searchParams.set('api_key', process.env.OPENALEX_API_KEY);
+  const res = await fetch(u);
+  if (!res.ok) throw new Error(`OpenAlex ${res.status} on ${path}: ${(await res.text()).slice(0, 300)}`);
+  return res.json();
+};
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Comparison key for names and titles: lower case, no diacritics (ł has none to strip), letters and digits only.
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -86,9 +94,13 @@ async function sync() {
 
     const slug = pmid ? `pmid-${pmid}` : doi ? `doi-${slugify(doi)}` : wid.toLowerCase();
     if (have.slug.has(slug)) continue;
+    if (KIND[w.type] === 'dataset' && w.authorships.length > 8) continue; // consortium dataset: left out
+
+    // The works list stops at 100 authors; the single-work lookup returns them all.
+    const authorships = w.authorships.length >= 100 ? (await oa(`/works/${wid}?select=authorships`)).authorships : w.authorships;
 
     // Authors as printed on the paper; matched to profiles by ORCID, then by exact name.
-    const authors = w.authorships.map((a) => {
+    const authors = authorships.map((a) => {
       const raw = clean(a.raw_author_name || '');
       const name = raw && !raw.includes(',') ? raw : clean(a.author?.display_name || raw);
       const orcid = (a.author?.orcid || '').replace(/^https?:\/\/orcid\.org\//, '');
