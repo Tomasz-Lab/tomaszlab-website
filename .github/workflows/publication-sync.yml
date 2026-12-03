@@ -1,0 +1,46 @@
+name: Publication sync
+
+# Every Monday: look up the members' ORCIDs in OpenAlex and open one pull request with new papers.
+# Needs the repo secret OPENALEX_API_KEY (free key from https://openalex.org/settings/api)
+# and the setting "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publication-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Find new publications
+        id: sync
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node .github/scripts/publication-sync.mjs sync
+
+      - uses: ruby/setup-ruby@v1
+        if: steps.sync.outputs.added != '0'
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      # PRs opened with GITHUB_TOKEN do not start other workflows, so check the build here.
+      - name: Build the site with the new entries
+        if: steps.sync.outputs.added != '0'
+        run: bundle exec jekyll build -d /tmp/site-check
+
+      - name: Open or update the pull request
+        if: steps.sync.outputs.added != '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/publication-sync.mjs publish
