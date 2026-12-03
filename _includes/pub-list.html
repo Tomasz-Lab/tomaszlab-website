@@ -11,7 +11,7 @@
       <li class="pub">
         <h3 class="pub-title">{{ pub.title | escape }}</h3>
         <p class="pub-authors">
-          {%- for a in pub.authors -%}
+          {%- for a in pub.shown_authors -%}
           {%- if a.person -%}
           <a href="{{ '/members/' | relative_url }}#{{ a.person }}">{{ a.name | escape }}</a>
           {%- else -%}

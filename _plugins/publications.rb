@@ -15,6 +15,10 @@ Jekyll::Hooks.register :site, :post_read do |site|
       member = people[a["person"]] or raise Jekyll::Errors::FatalException, "#{pub.basename}: no member file for person '#{a["person"]}'"
       (member.data["publications"] ||= []) << pub
     end
+
+    # Long author lists: first three, "…", then the group's own authors (never repeated).
+    authors = pub.data["authors"] || []
+    pub.data["shown_authors"] = authors.size > 8 ? authors.first(3) + [{ "name" => "…" }] + authors.drop(3).select { |a| a["person"] } : authors
   end
 
   people.each_value do |m|
