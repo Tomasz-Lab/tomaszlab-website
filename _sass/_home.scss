@@ -124,7 +124,7 @@
   color: var(--ink-soft);
   font-size: 1.02rem;
   text-align: justify;
-  hyphens: auto;
+  hyphens: manual; /* whole words wrap; only the hyphens already in the text break lines */
 }
 
 .intro-text p:last-child {
@@ -160,5 +160,12 @@
 @media (max-width: 900px) {
   .intro-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Narrow screens: justified text leaves wide word gaps, so left-align. */
+@media (max-width: 760px) {
+  .intro-text p {
+    text-align: left;
   }
 }
