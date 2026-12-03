@@ -1,0 +1,44 @@
+{%- comment -%}
+  One heading and list of publications on /publications/.
+  include.heading, include.pubs (already filtered and sorted newest first)
+{%- endcomment -%}
+{%- if include.pubs.size > 0 -%}
+<section class="pub-group">
+  <h2 class="pub-group-title">{{ include.heading }}</h2>
+  <ol class="pub-list">
+    {%- for pub in include.pubs %}
+    <li class="pub reveal">
+      <h3 class="pub-title">{{ pub.title | escape }}</h3>
+      <p class="pub-authors">
+        {%- for a in pub.authors -%}
+        {%- if a.person -%}
+        <a href="{{ '/members/' | relative_url }}#{{ a.person }}">{{ a.name | escape }}</a>
+        {%- else -%}
+        {{ a.name | escape }}
+        {%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+      </p>
+      <p class="pub-meta">
+        <span class="pub-date">{{ pub.pub_date }}</span>
+        {%- if pub.venue %}
+        <span aria-hidden="true"> · </span>
+        <span class="pub-venue">{{ pub.venue | escape }}</span>
+        {%- endif %}
+        {%- if pub.doi %}
+        <span aria-hidden="true"> · </span>
+        <a href="https://doi.org/{{ pub.doi | escape }}" target="_blank" rel="noopener">doi:{{ pub.doi | escape }}</a>
+        {%- endif %}
+      </p>
+      {%- if pub.abstract %}
+      <details class="pub-abstract">
+        <summary>Show abstract</summary>
+        <p>{{ pub.abstract | escape }}</p>
+      </details>
+      {%- endif %}
+      <a class="pub-fix" href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}/edit/main/_publications/{{ pub.slug }}.md" target="_blank" rel="noopener">Suggest a correction</a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif -%}
