@@ -1,6 +1,7 @@
 ---
 name: "Tomasz Kościółek"
 group: leader
+position: "Group Leader"
 image: "/assets/images/members/tomasz.png"
 orcid: "0000-0002-9915-7387"
 sequence: 1

@@ -1,39 +1,35 @@
 {%- comment -%}
   One person from the members collection.
-  include.member, include.expandable (bool), include.show_position (bool), include.featured (bool)
-  person.publications is filled in by _plugins/publications.rb.
+  include.member, include.expandable (bool), include.show_position (bool), include.featured (bool), include.alumni (bool)
+  person.projects is filled in by _plugins/projects.rb; person.publications by _plugins/publications.rb.
 {%- endcomment -%}
 {%- assign person = include.member -%}
 {%- assign bio = person.content | strip -%}
+{%- assign has_projects = false -%}
+{%- if person.projects.size > 0 -%}{%- assign has_projects = true -%}{%- endif -%}
 {%- assign has_pubs = false -%}
 {%- if person.publications.size > 0 -%}{%- assign has_pubs = true -%}{%- endif -%}
 {%- assign can_expand = false -%}
 {%- if include.expandable -%}
-  {%- if bio != "" or has_pubs -%}{%- assign can_expand = true -%}{%- endif -%}
+  {%- if bio != "" or has_projects or has_pubs -%}{%- assign can_expand = true -%}{%- endif -%}
 {%- endif -%}
 {%- assign portrait = person.image -%}
 {%- unless portrait contains "/assets/" -%}
   {%- assign portrait = nil -%}
 {%- endunless -%}
-{%- assign name_parts = person.name | split: " " -%}
-{%- assign initial_a = name_parts | first | slice: 0, 1 | upcase -%}
-{%- assign initial_b = "" -%}
-{%- if name_parts.size > 1 -%}
-  {%- assign initial_b = name_parts | last | slice: 0, 1 | upcase -%}
-{%- endif -%}
 
 {%- if can_expand -%}
 <details class="member-card{% if include.featured %} is-featured{% endif %}" id="{{ person.slug }}">
   <summary>
 {%- else -%}
-<article class="member-card{% if include.featured %} is-featured{% endif %} is-static" id="{{ person.slug }}">
+<article class="member-card{% if include.featured %} is-featured{% endif %}{% if include.alumni %} is-alumni{% endif %} is-static" id="{{ person.slug }}">
   <div class="member-face">
 {%- endif -%}
-    <span class="member-photo">
+    <span class="member-photo{% unless portrait %} is-placeholder{% endunless %}">
       {%- if portrait -%}
       <img src="{% include image-src.html path=portrait %}" alt="" />
       {%- else -%}
-      <span class="member-fallback" aria-hidden="true">{{ initial_a }}{{ initial_b }}</span>
+      <img class="member-placeholder" src="{{ '/assets/images/members/placeholder.png' | relative_url }}" alt="" />
       {%- endif -%}
     </span>
     <span class="member-meta">
@@ -41,19 +37,38 @@
       {%- if include.show_position and person.position -%}
       <span class="member-position">{{ person.position }}</span>
       {%- endif -%}
+      {%- if include.alumni and person.years -%}
+      <span class="member-years">{{ person.years }}</span>
+      {%- endif -%}
+      {%- if include.alumni and person.destination and person.destination.size > 0 -%}
+      <span class="member-destination">
+        <span class="member-destination-label">Moved to</span>
+        <ul class="member-destination-list">
+          {%- for dest in person.destination %}
+          <li>{{ dest | markdownify | remove: '<p>' | remove: '</p>' | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}</li>
+          {%- endfor %}
+        </ul>
+      </span>
+      {%- endif -%}
       {%- if can_expand -%}
-      <span class="member-cue">{% if bio != "" %}Bio{% else %}Publications{% endif %}</span>
+      <span class="member-cue">{% if bio != "" %}Bio{% elsif has_projects %}Projects{% else %}Publications{% endif %}</span>
       {%- endif -%}
     </span>
 {%- if can_expand -%}
   </summary>
   <div class="member-bio">
     {{ person.content }}
+    {% include member-projects.html member=person %}
     {% include member-pubs.html member=person %}
   </div>
 </details>
 {%- else -%}
   </div>
-  {% include member-pubs.html member=person %}
+  {%- if has_projects or has_pubs %}
+  <div class="member-extra">
+    {% include member-projects.html member=person %}
+    {% include member-pubs.html member=person %}
+  </div>
+  {%- endif %}
 </article>
 {%- endif -%}

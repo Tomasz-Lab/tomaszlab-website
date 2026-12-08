@@ -1,7 +1,7 @@
 ---
 layout: default
 title: People
-description: "Research team leader, postdoctoral researchers, students, research staff, and alumni."
+description: "Group leader, postdoctoral researchers, PhD researchers, research staff, master's students, and alumni."
 permalink: /members/
 redirect_from:
   - /resume/
@@ -11,17 +11,25 @@ redirect_from:
 ---
 
 {%- comment -%}
-  People are files in _members/, same idea as _projects/.
-  group: leader | postdoc | student | staff | alumni
-  sequence orders people inside a group. position is shown for student, staff, and alumni.
-  The markdown body is the bio. Alumni are not expandable.
+  People are files in _members/.
+  Current groups: leader | postdoc | phd | staff | masters (ordered by sequence).
+  Alumni: group: alumni, alumni_group: leader | postdoc | phd | staff | masters
+  (ordered by end_year descending via alumni_sort from _plugins/projects.rb).
+  Projects and publications attach automatically via _plugins/projects.rb and _plugins/publications.rb.
 {%- endcomment -%}
 {%- assign people = site.members | sort: "sequence" -%}
 {%- assign leaders = people | where: "group", "leader" -%}
 {%- assign postdocs = people | where: "group", "postdoc" -%}
-{%- assign students = people | where: "group", "student" -%}
+{%- assign phds = people | where: "group", "phd" -%}
 {%- assign staff = people | where: "group", "staff" -%}
-{%- assign alumni = people | where: "group", "alumni" -%}
+{%- assign masters = people | where: "group", "masters" -%}
+
+{%- assign alumni = site.members | where: "group", "alumni" | sort: "alumni_sort" -%}
+{%- assign alumni_leaders = alumni | where: "alumni_group", "leader" -%}
+{%- assign alumni_postdocs = alumni | where: "alumni_group", "postdoc" -%}
+{%- assign alumni_phds = alumni | where: "alumni_group", "phd" -%}
+{%- assign alumni_staff = alumni | where: "alumni_group", "staff" -%}
+{%- assign alumni_masters = alumni | where: "alumni_group", "masters" -%}
 
 <section class="section-space members-page">
   <div class="container">
@@ -30,10 +38,21 @@ redirect_from:
       <h1>People</h1>
     </header>
 
-    {% include member-group.html id="leader" title="Research Team Leader" people=leaders expandable=true show_position=false featured=true %}
-    {% include member-group.html id="postdocs" title="Postdoctoral Researchers" people=postdocs expandable=true show_position=false featured=false %}
-    {% include member-group.html id="students" title="Students" people=students expandable=true show_position=true featured=false %}
+    {% include member-group.html id="leader" title="Group Leader" people=leaders expandable=true show_position=true featured=true %}
+    {% include member-group.html id="postdocs" title="Postdoctoral Researchers" people=postdocs expandable=true show_position=true featured=false %}
+    {% include member-group.html id="phd" title="PhD Researchers" people=phds expandable=true show_position=true featured=false %}
     {% include member-group.html id="staff" title="Research Staff" people=staff expandable=true show_position=true featured=false %}
-    {% include member-group.html id="alumni" title="Alumni" people=alumni expandable=false show_position=true featured=false %}
+    {% include member-group.html id="masters" title="Master's Students" people=masters expandable=true show_position=true featured=false %}
+
+    {%- if alumni.size > 0 %}
+    <section class="members-group members-alumni reveal" id="alumni">
+      <h2 class="members-group-title">Alumni</h2>
+      {% include member-group.html id="alumni-leader" title="Group Leader" people=alumni_leaders expandable=false show_position=true featured=false alumni=true sub=true %}
+      {% include member-group.html id="alumni-postdocs" title="Postdoctoral Researchers" people=alumni_postdocs expandable=false show_position=true featured=false alumni=true sub=true %}
+      {% include member-group.html id="alumni-phd" title="PhD Researchers" people=alumni_phds expandable=false show_position=true featured=false alumni=true sub=true %}
+      {% include member-group.html id="alumni-staff" title="Research Staff" people=alumni_staff expandable=false show_position=true featured=false alumni=true sub=true %}
+      {% include member-group.html id="alumni-masters" title="Master's Students" people=alumni_masters expandable=false show_position=true featured=false alumni=true sub=true %}
+    </section>
+    {%- endif %}
   </div>
 </section>

@@ -1,14 +1,18 @@
 {%- comment -%}
   A role section on the members page.
-  include.title, include.people, include.expandable, include.show_position, include.featured, include.id
+  include.title, include.people, include.expandable, include.show_position, include.featured, include.alumni, include.id, include.sub (bool, renders h3 inside Alumni)
 {%- endcomment -%}
-<section class="members-group reveal" id="{{ include.id }}">
+{%- if include.people.size > 0 -%}
+<section class="{% if include.sub %}members-subgroup{% else %}members-group{% endif %} reveal" id="{{ include.id }}">
+  {%- if include.sub -%}
+  <h3 class="members-subgroup-title">{{ include.title }}</h3>
+  {%- else -%}
   <h2 class="members-group-title">{{ include.title }}</h2>
-  {%- if include.people.size > 0 -%}
-  <div class="{% if include.featured %}member-leaders{% else %}member-grid{% endif %}">
+  {%- endif -%}
+  <div class="{% if include.featured %}member-leaders{% elsif include.alumni %}member-grid member-grid--alumni{% else %}member-grid{% endif %}">
     {%- for person in include.people -%}
-    {% include member-card.html member=person expandable=include.expandable show_position=include.show_position featured=include.featured %}
+    {% include member-card.html member=person expandable=include.expandable show_position=include.show_position featured=include.featured alumni=include.alumni %}
     {%- endfor -%}
   </div>
-  {%- endif -%}
 </section>
+{%- endif -%}

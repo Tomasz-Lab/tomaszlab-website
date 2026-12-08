@@ -215,6 +215,23 @@
   font-size: 1.05rem;
 }
 
+.project-team {
+  margin: 0.95rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.project-team strong {
+  color: var(--ink);
+}
+
+.project-team a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .project-actions-top {
   margin-top: 1.2rem;
 }

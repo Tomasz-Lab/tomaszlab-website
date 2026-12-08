@@ -33,6 +33,28 @@
   gap: 0.75rem;
 }
 
+.member-grid--alumni {
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.9rem;
+}
+
+.members-subgroup {
+  scroll-margin-top: 5.5rem;
+}
+
+.members-subgroup + .members-subgroup {
+  margin-top: 2rem;
+}
+
+.members-subgroup-title {
+  margin: 0 0 0.9rem;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1.25;
+}
+
 .member-grid .member-meta {
   padding: 0.65rem 0.7rem 0.75rem;
 }
@@ -150,11 +172,21 @@
   overflow: hidden;
 }
 
+.member-photo.is-placeholder {
+  background: #fff;
+}
+
 .member-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
+}
+
+.member-photo img.member-placeholder {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.55rem;
 }
 
 .member-fallback {
@@ -185,6 +217,58 @@
   color: var(--ink-soft);
   font-size: 0.92rem;
   line-height: 1.35;
+}
+
+.member-years {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.member-destination {
+  display: block;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(26, 35, 50, 0.16);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.member-destination-label {
+  display: block;
+  font-family: "Source Code Pro", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.member-destination-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.member-destination-list li + li {
+  margin-top: 0.25rem;
+}
+
+.member-destination a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.member-destination a:hover {
+  color: var(--brand-strong);
+}
+
+.member-extra {
+  padding: 0 0.85rem 0.9rem;
 }
 
 .member-cue {
@@ -271,28 +355,40 @@
   padding: 0.15rem 0 0.15rem;
 }
 
+.member-projects,
 .member-pubs {
   margin-top: 1rem;
   padding-top: 0.9rem;
   border-top: 1px dashed rgba(26, 35, 50, 0.22);
 }
 
+.member-projects h3,
 .member-pubs h3 {
   margin: 0 0 0.4rem;
   font-size: 0.95rem;
   color: var(--brand);
 }
 
+.member-projects ul,
 .member-pubs ul {
   margin: 0;
   padding-left: 1.1rem;
   font-size: 0.9rem;
 }
 
+.member-projects li + li,
 .member-pubs li + li {
   margin-top: 0.35rem;
 }
 
+.member-projects a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.member-project-desc,
 .member-pub-date {
   color: var(--ink-soft);
 }

@@ -26,6 +26,13 @@ layout: default
       </div>
       {% endif %}
 
+      {% if page.member_docs and page.member_docs.size > 0 %}
+      <p class="project-team">
+        <strong>Team:</strong>
+        {% for member in page.member_docs %}<a href="{{ '/members/' | relative_url }}#{{ member.slug }}">{{ member.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+      </p>
+      {% endif %}
+
       <div class="project-actions project-actions-top">
         {% if page.github_url %}
         <a href="{{ page.github_url }}" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>

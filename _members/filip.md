@@ -1,6 +1,6 @@
 ---
 name: "Filip Schymik"
-group: student
+group: phd
 position: "PhD student"
 image: "/assets/images/members/filip.png"
 sequence: 1
