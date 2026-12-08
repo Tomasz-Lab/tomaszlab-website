@@ -2,7 +2,7 @@
 name: "Sylwia Bożek"
 group: staff
 position: "Junior Research Specialist"
-image: "/assets/images/members/sylwia.png"
+image: "/assets/images/members/sylwia-bozek.png"
 sequence: 2
 ---
 Sylwia holds a Bachelor’s and Master’s degree in Bioinformatics at the Jagiellonian University. Her Master’s thesis focused on the quantitative analysis of endogenous single-strand DNA breaks in mouse somatic and germ cells.
