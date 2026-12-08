@@ -7,5 +7,5 @@ years: "2024–2026"
 end_year: 2026
 sequence: 3
 destination:
-  - "[SaezLab](https://saezlab.org/), European Bioinformatics Institute (EMBL-EBI), Hinxton, UK."
+  - "[SaezLab](https://saezlab.org/), European Bioinformatics Institute (EMBL-EBI), Hinxton, UK"
 ---
