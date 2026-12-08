@@ -1,0 +1,11 @@
+---
+name: "Zuzanna Karwowska"
+group: alumni
+alumni_group: phd
+position: "PhD Student"
+years: "2020–2024"
+end_year: 2024
+sequence: 2
+destination:
+  - "[Microbiotica](https://microbiotica.com/)"
+---

@@ -1,0 +1,17 @@
+{%- comment -%}
+  Projects linked to one person (_plugins/projects.rb), ordered by project sequence.
+  include.member
+{%- endcomment -%}
+{%- if include.member.projects.size > 0 -%}
+<section class="member-projects">
+  <h3>Projects</h3>
+  <ul>
+    {%- for project in include.member.projects %}
+    <li>
+      <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+      {%- if project.description %}<span class="member-project-desc"> — {{ project.description | escape }}</span>{% endif -%}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}

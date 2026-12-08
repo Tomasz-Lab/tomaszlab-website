@@ -1,0 +1,12 @@
+---
+name: "Łukasz Szydłowski"
+group: alumni
+alumni_group: postdoc
+position: "Postdoctoral Researcher"
+years: "2020–2024"
+end_year: 2024
+sequence: 1
+destination:
+  - "[MieczkowskiLab](https://www.linkedin.com/company/mieczkowskilab/)"
+  - "Co-founder of [AstroFarms](https://astrofarms.space/en)"
+---

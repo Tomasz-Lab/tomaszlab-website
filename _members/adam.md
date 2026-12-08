@@ -1,8 +1,9 @@
 ---
 name: "Adam Sułek"
 group: postdoc
+position: "Postdoctoral Researcher"
 image: "/assets/images/members/adam.png"
-sequence: 4
+sequence: 3
 ---
 Adam Sułek earned his Ph.D. in Chemistry from the Jagiellonian University in 2022. His interdisciplinary research was conducted in collaboration with the Lukasiewicz Research Network – Kraków Institute of Technology and the Faculty of Mathematics and Computer Science at the Jagiellonian University. Adam’s research interests include molecular processes in tumor proliferation, computer-aided drug design, and structural biology.
 
