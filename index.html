@@ -85,15 +85,24 @@ seo:
 
       <div class="carousel reveal" data-carousel role="region" aria-roledescription="carousel" aria-label="Seminar photos" tabindex="0">
         <div class="carousel-track">
-          <figure class="carousel-slide" aria-hidden="true">
-            <img src="{{ '/assets/images/home/seminar-1.jpg' | relative_url }}" alt="Two speakers presenting at a lab seminar" loading="lazy" width="768" height="1024" />
-          </figure>
-          <figure class="carousel-slide" aria-hidden="true">
-            <img src="{{ '/assets/images/home/seminar-2.jpg' | relative_url }}" alt="A speaker presenting results next to a screen" loading="lazy" width="768" height="1024" />
-          </figure>
-          <figure class="carousel-slide" aria-hidden="true">
-            <img src="{{ '/assets/images/home/seminar-3.jpg' | relative_url }}" alt="Attendees at a table with laptops during a seminar" loading="lazy" width="768" height="1024" />
-          </figure>
+          {% assign seminar_photos = site.static_files | sort: "name" %}
+        
+          {% for photo in seminar_photos %}
+            {% assign folder = photo.path | slice: 0, 29 %}
+            {% assign extension = photo.extname | downcase %}
+        
+            {% if folder == "/assets/images/home/seminars/" %}
+              {% if extension == ".jpg" or extension == ".jpeg" or extension == ".png" or extension == ".webp" %}
+                <figure class="carousel-slide" aria-hidden="true">
+                  <img
+                    src="{{ photo.path | relative_url }}"
+                    alt="Photo from a TomaszLab seminar"
+                    loading="lazy"
+                  />
+                </figure>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
         </div>
         <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
         <button class="carousel-btn carousel-next" type="button" aria-label="Next photos">&#8250;</button>
