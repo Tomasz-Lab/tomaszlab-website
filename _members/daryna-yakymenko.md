@@ -8,5 +8,5 @@ end_year: 2026
 image: "/assets/images/members/daryna-yakymenko.png"
 sequence: 4
 destination:
-  - "[Preste](https://www.preste.ai/)"
+  - "[Preste](https://www.preste.ai/), Lviv, UA"
 ---
