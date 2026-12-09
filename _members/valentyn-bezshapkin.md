@@ -8,5 +8,5 @@ end_year: 2022
 image: "/assets/images/members/valentyn-bezshapkin.png"
 sequence: 1
 destination:
-  - "[ETH AI Center](https://ai.ethz.ch/)"
+  - "[ETH AI Center](https://ai.ethz.ch/), Zurich, CH"
 ---
