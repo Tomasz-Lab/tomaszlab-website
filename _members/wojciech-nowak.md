@@ -7,5 +7,5 @@ years: "2024–2026"
 end_year: 2026
 sequence: 2
 destination:
-  - "[Unit8](https://unit8.com/)"
+  - "[Unit8](https://unit8.com/), Kraków, PL"
 ---
