@@ -7,5 +7,5 @@ years: "2024–2025"
 end_year: 2025
 sequence: 2
 destination:
-  - "[HSBC](https://www.hsbc.pl/)"
+  - "[HSBC](https://www.hsbc.pl/), Kraków, PL"
 ---
