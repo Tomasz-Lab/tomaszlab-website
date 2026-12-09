@@ -7,5 +7,5 @@ years: "2020–2024"
 end_year: 2024
 sequence: 2
 destination:
-  - "[Microbiotica](https://microbiotica.com/)"
+  - "[Microbiotica](https://microbiotica.com/), Cambridge, UK"
 ---
