@@ -92,3 +92,19 @@
 .site-main {
   padding-top: 2.1rem;
 }
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 36px;
+  max-width: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    height: 28px;
+    max-width: 70px;
+  }
+}
