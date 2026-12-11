@@ -147,11 +147,29 @@
           {% if path == "/" %}
             {% if page.url == "/" %}{% assign active = "is-active" %}{% endif %}
           {% elsif path == "/research/" %}
-            {% if page.url == "/research/" or page.url contains "/projects" or page.url == "/tools/" or page.url == "/publications/" %}{% assign active = "is-active" %}{% endif %}
+            {% if page.url == "/research/" or page.url contains "/projects/" or page.url == "/tools/" or page.url contains "/publications/" %}{% assign active = "is-active" %}{% endif %}
           {% elsif page.url == path %}
             {% assign active = "is-active" %}
           {% endif %}
+          {% if path == "/research/" %}
+          <div class="nav-research {{ active }}">
+            <a href="{{ path | relative_url }}" class="nav-link">Research</a>
+            <button type="button" class="nav-submenu-toggle" aria-label="Research submenu"
+                    aria-expanded="false" aria-controls="research-submenu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="nav-submenu" id="research-submenu" hidden>
+              <a class="nav-link{% if page.url contains '/projects/' %} is-active{% endif %}" href="{{ '/projects/' | relative_url }}">Projects</a>
+              <a class="nav-link{% if page.url == '/tools/' %} is-active{% endif %}" href="{{ '/tools/' | relative_url }}">Tools</a>
+              <a class="nav-link{% if page.url contains '/publications/' %} is-active{% endif %}" href="{{ '/publications/' | relative_url }}">Publications</a>
+            </div>
+          </div>
+          {% else %}
           <a href="{{ path | relative_url }}" class="nav-link {{ active }}">{{ parts[0] }}</a>
+          {% endif %}
           {% endfor %}
           {% if site.github_username %}
           <a

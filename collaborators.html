@@ -15,13 +15,14 @@ permalink: /collaborators/
 
       <ul class="collaborators-list" role="list">
         {%- for group in site.data.collaborators %}
-        <li class="collaborator">
+        <li class="collaborator"{% if group.id %} id="{{ group.id | escape }}"{% endif %}>
           <div class="collaborator-logo">
             <img src="{{ group.logo | relative_url }}" alt="">
           </div>
           <div class="collaborator-details">
             <h2><a href="{{ group.url | escape }}">{{ group.name | escape }}</a></h2>
             <p>{{ group.affiliation | escape }}</p>
+            {% include project-buttons.html projects=group.resolved_project_buttons %}
           </div>
         </li>
         {%- endfor %}

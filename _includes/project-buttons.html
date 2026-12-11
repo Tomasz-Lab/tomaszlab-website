@@ -1,0 +1,14 @@
+{%- comment -%} Set project_buttons to a list of project filenames without .md. {%- endcomment -%}
+{%- if include.projects.size > 0 -%}
+  {%- capture project_links -%}
+    {%- for slug in include.projects -%}
+      {%- assign linked_project = site.projects | where: 'slug', slug | first -%}
+      {%- if linked_project -%}
+      <li><a class="btn btn-ghost btn-sm" href="{{ linked_project.url | relative_url }}">{{ linked_project.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if project_links != '' -%}
+  <ul class="project-link-buttons" role="list">{{ project_links }}</ul>
+  {%- endif -%}
+{%- endif -%}

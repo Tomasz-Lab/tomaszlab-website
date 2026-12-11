@@ -82,6 +82,41 @@
   padding: 1.5rem 1.75rem;
 }
 
+.project-list-entry {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.project-list-illustration {
+  display: block;
+  width: min(32%, 15rem);
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+
+.project-list-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.project-list-details .blog-card-subtitle {
+  margin: 0.65rem 0 1rem;
+}
+
+@media (max-width: 760px) {
+  .project-list-entry {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-list-illustration {
+    width: min(100%, 15rem);
+  }
+}
+
 .blog-card-meta {
   display: flex;
   align-items: center;

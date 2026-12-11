@@ -10,11 +10,9 @@ redirect_from:
 {% assign projects = site.projects | sort: "sequence" %}
 
 <section class="section-space blog-section">
-  <div class="container narrow">
+  <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow">Work</p>
       <h1>Projects</h1>
-      <p>Methods, resources, and tools from the lab.</p>
     </header>
 
     <div class="blog-filter project-filter" role="group" aria-label="Filter projects">
@@ -26,6 +24,20 @@ redirect_from:
     <ol class="blog-list project-list" data-active="all">
       {% for project in projects %}
       <li class="blog-card reveal" data-stack="{{ project.stack }}">
+        {% if project.funding %}
+        <div class="project-list-entry">
+          {% if project.image and project.image contains "/assets/" %}
+          <img class="project-list-illustration" src="{% include image-src.html path=project.image %}"
+               alt="{{ project.image_alt | escape }}" loading="lazy">
+          {% endif %}
+          <div class="project-list-details">
+            <h2 class="blog-card-title">{{ project.title | escape }}</h2>
+            <p class="blog-card-subtitle">{{ project.description | escape }}</p>
+            {% include project-funding.html funding=project.funding %}
+            <a href="{{ project.url | relative_url }}" class="btn btn-primary btn-sm">Learn more</a>
+          </div>
+        </div>
+        {% else %}
         <a href="{{ project.url | relative_url }}" class="blog-card-link">
           <div class="blog-card-heading">
             <span class="blog-card-icon">
@@ -41,6 +53,7 @@ redirect_from:
           <p class="blog-card-subtitle">{{ project.description }}</p>
           {% endif %}
         </a>
+        {% endif %}
       </li>
       {% endfor %}
     </ol>

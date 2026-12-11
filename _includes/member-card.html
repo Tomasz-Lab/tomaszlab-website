@@ -19,7 +19,7 @@
 {%- if person.publications.size > 0 -%}{%- assign has_pubs = true -%}{%- endif -%}
 {%- assign can_expand = false -%}
 {%- if include.expandable -%}
-  {%- if bio != "" or has_projects or has_pubs -%}{%- assign can_expand = true -%}{%- endif -%}
+  {%- if bio != "" or has_projects or has_pubs or person.resolved_project_buttons.size > 0 -%}{%- assign can_expand = true -%}{%- endif -%}
 {%- endif -%}
 {%- assign portrait = person.image -%}
 {%- unless portrait contains "/assets/" -%}
@@ -67,13 +67,14 @@
       </span>
       {%- endif -%}
       {%- if can_expand -%}
-      <span class="member-cue">{% if bio != "" %}Bio{% elsif has_projects %}Projects{% else %}Publications{% endif %}</span>
+      <span class="member-cue">{% if bio != "" %}Bio{% elsif has_projects or person.resolved_project_buttons.size > 0 %}Projects{% else %}Publications{% endif %}</span>
       {%- endif -%}
     </span>
 {%- if can_expand -%}
   </summary>
   <div class="member-bio">
     {{ person.content }}
+    {% include project-buttons.html projects=person.resolved_project_buttons %}
     {% include member-projects.html member=person %}
     {% include member-pubs.html member=person %}
   </div>

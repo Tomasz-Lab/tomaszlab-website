@@ -44,14 +44,45 @@
     transform-origin: top right;
     transform: scale(0.96);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transition: opacity 160ms ease, transform 160ms ease;
   }
 
   .primary-nav.is-open {
     opacity: 1;
+    visibility: visible;
     transform: scale(1);
     pointer-events: auto;
+  }
+
+  .nav-research {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-radius: 0.85rem;
+  }
+
+  .nav-research.is-active {
+    background: transparent;
+  }
+
+  .nav-research.is-active > .nav-link {
+    background: linear-gradient(135deg, var(--brand), #4d6d91);
+  }
+
+  .nav-research.is-active > .nav-submenu-toggle {
+    color: var(--ink-soft);
+  }
+
+  .nav-submenu {
+    position: static;
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-left: 0.75rem;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 

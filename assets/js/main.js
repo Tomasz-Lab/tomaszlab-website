@@ -2,6 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const siteHeader = document.getElementById('site-header');
   const navToggle = document.querySelector('.nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
+  const researchNav = document.querySelector('.nav-research');
+  const researchToggle = researchNav?.querySelector('.nav-submenu-toggle');
+  const researchSubmenu = document.getElementById('research-submenu');
+  const mobileNav = window.matchMedia('(max-width: 1100px)');
+
+  const setResearchOpen = (open) => {
+    researchToggle.setAttribute('aria-expanded', String(open));
+    researchSubmenu.hidden = !open;
+  };
 
   const setHeaderState = () => {
     if (!siteHeader) {
@@ -23,12 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const expanded = navToggle.getAttribute('aria-expanded') === 'true';
       navToggle.setAttribute('aria-expanded', String(!expanded));
       primaryNav.classList.toggle('is-open', !expanded);
+      if (expanded && researchToggle) setResearchOpen(false);
     });
 
     primaryNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         navToggle.setAttribute('aria-expanded', 'false');
         primaryNav.classList.remove('is-open');
+        if (researchToggle) setResearchOpen(false);
       });
     });
 
@@ -43,6 +54,31 @@ document.addEventListener('DOMContentLoaded', () => {
         primaryNav.classList.remove('is-open');
       }
     });
+  }
+
+  if (researchToggle && researchSubmenu) {
+    researchToggle.addEventListener('click', () => setResearchOpen(researchSubmenu.hidden));
+    researchNav.addEventListener('pointerenter', (event) => {
+      if (!mobileNav.matches && event.pointerType === 'mouse') setResearchOpen(true);
+    });
+    researchNav.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !mobileNav.matches
+          && !researchNav.querySelector(':focus-visible')) setResearchOpen(false);
+    });
+    researchNav.addEventListener('focusout', (event) => {
+      if (!researchNav.contains(event.relatedTarget) && (mobileNav.matches || !researchNav.matches(':hover'))) {
+        setResearchOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || researchSubmenu.hidden) return;
+      if (researchSubmenu.contains(document.activeElement)) researchToggle.focus();
+      setResearchOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (!researchNav.contains(event.target)) setResearchOpen(false);
+    });
+    mobileNav.addEventListener('change', () => setResearchOpen(false));
   }
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
