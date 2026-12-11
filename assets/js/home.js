@@ -417,7 +417,7 @@
           && !document.hidden;
       if (status) status.setAttribute('aria-live', rotating ? 'off' : 'polite');
       if (rotating) {
-        timer = setInterval(() => show(page + 1), 10000);
+        timer = setInterval(() => show(page + 1), gallery ? 5000 : 10000);
       }
     };
     const go = (newPage) => { show(newPage); schedule(); };
