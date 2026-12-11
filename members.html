@@ -33,7 +33,7 @@ redirect_from:
 
 <section class="section-space members-page">
   <div class="container">
-    <header class="section-head reveal">
+    <header class="section-head">
       <h1>People</h1>
     </header>
 
@@ -44,7 +44,7 @@ redirect_from:
     {% include member-group.html id="masters" title="Master's Students" people=masters expandable=true show_position=true %}
 
     {%- if alumni.size > 0 %}
-    <section class="members-group members-alumni reveal" id="alumni">
+    <section class="members-group members-alumni" id="alumni">
       <h2 class="members-group-title">Alumni</h2>
       {% include member-group.html id="alumni-leader" title="Group Leader" people=alumni_leaders expandable=false show_position=true alumni=true sub=true %}
       {% include member-group.html id="alumni-postdocs" title="Postdoctoral Researchers" people=alumni_postdocs expandable=false show_position=true alumni=true sub=true %}
