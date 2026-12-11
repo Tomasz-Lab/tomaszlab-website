@@ -1,5 +1,7 @@
 ---
+previous_slug: pawel
 name: "Paweł Szczerbiak"
+orcid_url: "https://orcid.org/0000-0002-7487-6545"
 group: postdoc
 position: "Postdoctoral Researcher"
 image: "/assets/images/members/pawel-szczerbiak.png"

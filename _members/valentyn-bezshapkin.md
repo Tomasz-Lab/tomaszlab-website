@@ -1,5 +1,6 @@
 ---
 name: "Valentyn Bezshapkin"
+orcid_url: "https://orcid.org/0000-0002-0912-4371"
 group: alumni
 alumni_group: staff
 position: "Research Assistant"

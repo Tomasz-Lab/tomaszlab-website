@@ -1,5 +1,7 @@
 ---
+previous_slug: jakub
 name: "Jakub Wojciechowski"
+orcid_url: "https://orcid.org/0000-0001-5289-653X"
 group: postdoc
 position: "Postdoctoral Researcher"
 image: "/assets/images/members/jakub-wojciechowski.png"

@@ -1,5 +1,7 @@
 ---
+previous_slug: filip
 name: "Filip Schymik"
+orcid_url: "https://orcid.org/0009-0006-1270-6846"
 group: phd
 position: "PhD Student"
 image: "/assets/images/members/filip-schymik.png"

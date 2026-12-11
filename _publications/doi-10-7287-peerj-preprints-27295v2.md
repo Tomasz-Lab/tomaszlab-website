@@ -51,7 +51,7 @@ authors:
   - name: "Dan Knights"
   - name: "Irina Koester"
   - name: "Tomasz Kosciolek"
-    person: "tomasz"
+    person: "tomasz-kosciolek"
   - name: "Jorden Kreps"
   - name: "Morgan GI Langille"
   - name: "Joslynn Lee"

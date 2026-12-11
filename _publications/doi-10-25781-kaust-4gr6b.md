@@ -2,7 +2,7 @@
 title: "Computational methods for functional characterization of microbial communities"
 authors:
   - name: "Rund Tawfiq"
-    person: "rund"
+    person: "rund-tawfiq"
 pub_date: "2025-01-01"
 kind: "article"
 venue: "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)"

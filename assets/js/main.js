@@ -164,8 +164,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const openFromHash = () => {
-    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!location.hash) return;
+    let slug;
+    try {
+      slug = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const direct = document.getElementById(slug);
+    const el = direct || document.querySelector(`.member-card[data-previous-slug="${CSS.escape(slug)}"]`);
     if (el && el.tagName === 'DETAILS') el.open = true;
+    if (el && !direct) el.scrollIntoView();
   };
   window.addEventListener('hashchange', openFromHash);
   openFromHash();

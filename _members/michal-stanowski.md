@@ -1,5 +1,6 @@
 ---
 name: "Michał Stanowski"
+orcid_url: "https://orcid.org/0009-0009-4351-7820"
 group: phd
 position: "PhD Student"
 image: "/assets/images/members/michal-stanowski.png"

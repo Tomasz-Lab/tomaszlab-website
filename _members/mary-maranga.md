@@ -1,5 +1,6 @@
 ---
 name: "Mary Maranga"
+orcid_url: "https://orcid.org/0000-0003-3496-8776"
 group: alumni
 alumni_group: phd
 position: "PhD Student"

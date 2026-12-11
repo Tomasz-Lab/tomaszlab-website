@@ -1,5 +1,6 @@
 ---
 name: "Zuzanna Karwowska"
+orcid_url: "https://orcid.org/0000-0002-4673-4697"
 group: alumni
 alumni_group: phd
 position: "PhD Student"

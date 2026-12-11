@@ -1,5 +1,6 @@
 ---
 name: "Łukasz Szydłowski"
+orcid_url: "https://orcid.org/0000-0003-3953-8417"
 group: alumni
 alumni_group: postdoc
 position: "Postdoctoral Researcher"
