@@ -90,8 +90,55 @@
 }
 
 .seminar-name {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-weight: 600;
+}
+
+.seminar-poster {
+  display: inline-block;
+  flex: none;
+  margin-left: 0.35em;
+  color: var(--brand);
+  vertical-align: middle;
+}
+
+.seminar-poster svg {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.seminar-poster:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.seminar-poster-preview {
+  position: fixed;
+  z-index: 50;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  padding: 0.4rem;
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-radius: 0.5rem;
+  background: #fdfcfb;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.seminar-poster-preview img,
+.seminar-poster-preview canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(20rem, calc(100vw - 32px));
+  max-height: min(28rem, calc(100vh - 32px));
+  object-fit: contain;
 }
 
 .seminar-sep {

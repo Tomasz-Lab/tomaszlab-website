@@ -46,12 +46,12 @@ jobs:
           bundler-cache: true
 
       # Fallback copy of the seminar schedule (the browser reads the sheet live).
-      # Columns B, D, G only, so no emails. Keeps the committed copy if Google is unreachable.
+      # Columns B, D, G and I only, so no emails. Keeps the committed copy if Google is unreachable.
       - name: Refresh seminar schedule snapshot
         run: |
           ID=$(ruby -ryaml -e 'puts YAML.load_file("_config.yml")["seminars_sheet_id"]')
           curl -fsSG "https://docs.google.com/spreadsheets/d/$ID/gviz/tq" \
-            --data-urlencode "tqx=out:csv" --data-urlencode "tq=select B,D,G" -o /tmp/seminars.csv \
+            --data-urlencode "tqx=out:csv" --data-urlencode "tq=select B,D,G,I" -o /tmp/seminars.csv \
             && mv /tmp/seminars.csv _data/seminars.csv \
             || echo "::warning::Could not fetch the seminar sheet; using the committed snapshot."
 
