@@ -6,13 +6,26 @@ permalink: /collaborators/
 ---
 
 <section class="section-space">
-  <div class="container narrow">
-    <header class="section-head reveal">
-      <p class="eyebrow">Network</p>
-      <h1>Collaborators</h1>
-      <p>Groups and institutions we work with.</p>
-    </header>
+  <div class="container">
+    <div class="hero-shell collaborators-panel reveal">
+      <header class="section-head">
+        <h1>Collaborators</h1>
+        <p>We collaborate with the following research groups through joint funding, research projects, and publications.</p>
+      </header>
 
-    <p class="reveal">Collaborators will be listed here.</p>
+      <ul class="collaborators-list" role="list">
+        {%- for group in site.data.collaborators %}
+        <li class="collaborator">
+          <div class="collaborator-logo">
+            <img src="{{ group.logo | relative_url }}" alt="">
+          </div>
+          <div class="collaborator-details">
+            <h2><a href="{{ group.url | escape }}">{{ group.name | escape }}</a></h2>
+            <p>{{ group.affiliation | escape }}</p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
   </div>
 </section>
