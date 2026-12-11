@@ -66,6 +66,67 @@
   background: linear-gradient(135deg, var(--brand), #4d6d91);
 }
 
+.nav-research {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+}
+
+.nav-research > .nav-link {
+  padding-right: 0.3rem;
+}
+
+.nav-research.is-active {
+  background: linear-gradient(135deg, var(--brand), #4d6d91);
+}
+
+.nav-research.is-active > .nav-link,
+.nav-research.is-active > .nav-submenu-toggle {
+  color: #fff;
+}
+
+.nav-submenu-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.nav-submenu-toggle:hover {
+  background: rgba(26, 35, 50, 0.1);
+}
+
+.nav-submenu-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 10rem;
+  padding: 0.4rem;
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.nav-submenu[hidden] {
+  display: none;
+}
+
 .nav-link-icon {
   display: inline-flex;
   align-items: center;

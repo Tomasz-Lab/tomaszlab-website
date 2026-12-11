@@ -49,14 +49,6 @@
   border-bottom: 1px dashed rgba(26, 35, 50, 0.24);
 }
 
-.unit-no {
-  font-family: "Source Code Pro", ui-monospace, monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--brand-strong);
-}
-
 /* flex-shrink:0 — the card is now a flex column stretched by the grid row, so
    without this the thumbnail and strip get squeezed to absorb the extra height. */
 .project-media {
@@ -176,7 +168,7 @@
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.5rem;
   color: var(--accent);
   font-weight: 700;
 }
@@ -215,6 +207,39 @@
   font-size: 1.05rem;
 }
 
+.project-funding {
+  margin: 0.75rem 0 1rem;
+  color: var(--ink-soft);
+}
+
+.project-funding strong {
+  color: var(--ink);
+}
+
+.project-funding a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.project-link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  list-style: none;
+}
+
+.member-bio .project-link-buttons a,
+.collaborator-details .project-link-buttons a {
+  text-decoration: none;
+}
+
+.project-conferences li + li {
+  margin-top: 0.85rem;
+}
+
 .project-team {
   margin: 0.95rem 0 0;
   color: var(--ink-soft);
@@ -230,6 +255,10 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.project-team + .project-collaborator {
+  margin-top: 0.35rem;
 }
 
 .project-actions-top {
@@ -256,6 +285,7 @@
 .project-content p,
 .project-content li {
   color: #5e6a78;
+  text-align: left;
 }
 
 .project-content ul,

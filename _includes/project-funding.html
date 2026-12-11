@@ -1,0 +1,6 @@
+{%- assign funding = include.funding -%}
+<p class="project-funding">
+  <strong>Funding</strong><br>
+  {{ funding.agency | escape }}, grant number
+  <a href="{{ funding.url | escape }}">{{ funding.grant | escape }}</a>.
+</p>
