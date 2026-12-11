@@ -1,0 +1,29 @@
+- name: Bioinformatics Research Group
+  affiliation: Małopolska Centre of Biotechnology, Jagiellonian University, Kraków, Poland.
+  url: https://mcb.uj.edu.pl/en_GB/labaj-bioinformatyka
+  logo: /assets/images/collaborators/labaj-lab.png
+
+- name: Department of Otolaryngology
+  affiliation: Jagiellonian University Medical College, Kraków, Poland.
+  url: https://otolaryngologia.cm-uj.krakow.pl/
+  logo: /assets/images/collaborators/jagiellonian-medical-college.png
+
+- name: Szczurek Lab
+  affiliation: Faculty of Mathematics, Informatics and Mechanics, University of Warsaw, Warsaw, Poland.
+  url: https://ewaszczureklab.mimuw.edu.pl/
+  logo: /assets/images/collaborators/szczurek-lab.png
+
+- name: Org Lab
+  affiliation: Institute of Genomics, University of Tartu, Tartu, Estonia.
+  url: https://genomics.ut.ee/en/research-group-microbiome
+  logo: /assets/images/collaborators/university-of-tartu.svg
+
+- name: Schwede Lab
+  affiliation: Biozentrum, University of Basel, Basel, Switzerland.
+  url: https://www.biozentrum.unibas.ch/research/research-groups/research-groups-a-z/overview/unit/research-group-torsten-schwede
+  logo: /assets/images/collaborators/biozentrum.svg
+
+- name: Pereira Lab
+  affiliation: VIB.AI – Center for AI & Computational Biology, Belgium.
+  url: https://pereiralab.sites.vib.be/en
+  logo: /assets/images/collaborators/vib-ai.png

@@ -1,0 +1,59 @@
+.collaborators-panel .section-head {
+  max-width: none;
+}
+
+.collaborators-panel .section-head p {
+  text-wrap: pretty;
+}
+
+.collaborators-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collaborator {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 24%, 10rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+  padding-block: clamp(0.65rem, 1.8vw, 1.25rem);
+}
+
+.collaborator + .collaborator {
+  border-top: 1px solid rgba(26, 35, 50, 0.1);
+}
+
+.collaborator-logo {
+  height: clamp(4.5rem, 15vw, 6.5rem);
+}
+
+.collaborator-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* The lab's icon has a light grey backing that needs to reach white before blending. */
+.collaborator-logo img[src$="/szczurek-lab.png"] {
+  filter: brightness(1.1);
+}
+
+.collaborator-details h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.collaborator-details a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.collaborator-details p {
+  margin: 0;
+  color: var(--ink-soft);
+}
