@@ -115,6 +115,10 @@
   .project-list-illustration {
     width: min(100%, 15rem);
   }
+
+  .project-list .blog-card-subtitle {
+    text-align: left;
+  }
 }
 
 .blog-card-meta {
@@ -192,6 +196,8 @@
   color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.5;
+  text-align: justify;
+  hyphens: manual;
 }
 
 .blog-empty {

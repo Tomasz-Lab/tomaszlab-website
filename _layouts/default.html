@@ -201,22 +201,17 @@
 
     <footer class="site-footer">
       <div class="container footer-shell">
-        <p>
-          (c) {{ site.time | date: "%Y" }} {{ site.title }}
-        </p>
-        {% unless page.hide_footer_links == true %}
-        <div class="footer-links">
-          {% if site.github_username %}
-          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
-          {% endif %}
-          {% if site.twitter_username %}
-          <a href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener">Twitter</a>
-          {% endif %}
-          {% if site.email and page.hide_footer_email != true %}
-          <a href="mailto:{{ site.email }}">Email</a>
-          {% endif %}
+        <div class="footer-logos">
+          <img class="footer-logo footer-logo--sano" src="{{ '/assets/images/footer/sano.png' | relative_url }}"
+               alt="Sano" width="700" height="265" loading="lazy">
+          <img class="footer-logo footer-logo--ptbi" src="{{ '/assets/images/footer/ptbi.png' | relative_url }}"
+               alt="PTBI" width="3750" height="3750" loading="lazy">
         </div>
-        {% endunless %}
+        {% if site.twitter_username and page.hide_footer_links != true %}
+        <div class="footer-links">
+          <a href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener">Twitter</a>
+        </div>
+        {% endif %}
       </div>
     </footer>
 

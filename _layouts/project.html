@@ -13,11 +13,16 @@ layout: default
     </a>
 
     <header class="project-hero reveal">
-      <div class="project-title">
+      <div class="project-title{% if page.image_alt %} project-title--illustrated{% endif %}">
         {% if page.image and page.image contains "/assets/" %}
+        {% if page.image_alt %}
+        <img class="project-hero-illustration" src="{% include image-src.html path=page.image %}"
+             alt="{{ page.image_alt | escape }}">
+        {% else %}
         <span class="blog-card-icon">
           <img src="{% include image-src.html path=page.image %}" alt="" />
         </span>
+        {% endif %}
         {% endif %}
         <h1>{{ page.title }}</h1>
       </div>

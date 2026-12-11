@@ -8,11 +8,32 @@
   padding: 1rem 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.75rem;
   flex-wrap: wrap;
   color: var(--ink-soft);
   font-size: 0.92rem;
+}
+
+.footer-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.footer-logo {
+  display: block;
+  height: auto;
+}
+
+.footer-logo--sano {
+  width: 8.75rem;
+}
+
+.footer-logo--ptbi {
+  width: 4.25rem;
 }
 
 .footer-links {
