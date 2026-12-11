@@ -3,7 +3,7 @@
   include.title, include.people, include.expandable, include.show_position, include.alumni, include.id, include.sub (bool, renders h3 inside Alumni)
 {%- endcomment -%}
 {%- if include.people.size > 0 -%}
-<section class="{% if include.sub %}members-subgroup{% else %}members-group{% endif %} reveal" id="{{ include.id }}">
+<section class="{% if include.sub %}members-subgroup{% else %}members-group{% endif %}" id="{{ include.id }}">
   {%- if include.sub -%}
   <h3 class="members-subgroup-title">{{ include.title }}</h3>
   {%- else -%}

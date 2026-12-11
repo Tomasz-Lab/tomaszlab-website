@@ -4,7 +4,7 @@ layout: default
 
 <article class="section-space project-page">
   <div class="container narrow">
-    <a href="{{ '/projects/' | relative_url }}" class="back-link reveal">
+    <a href="{{ '/projects/' | relative_url }}" class="back-link">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5m7-7-7 7 7 7"/>
@@ -12,7 +12,7 @@ layout: default
       Back to projects
     </a>
 
-    <header class="project-hero reveal">
+    <header class="project-hero">
       <div class="project-title{% if page.image_alt %} project-title--illustrated{% endif %}">
         {% if page.image and page.image contains "/assets/" %}
         {% if page.image_alt %}
@@ -70,7 +70,7 @@ layout: default
       </div>
     </header>
 
-    <section class="project-content reveal">
+    <section class="project-content">
       {{ content }}
 
       {% if page.publications %}
