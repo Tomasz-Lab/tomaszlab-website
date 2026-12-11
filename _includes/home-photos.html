@@ -1,0 +1,49 @@
+{%- assign folder = '/assets/images/home/' | append: include.folder -%}
+{%- assign details = site.data.home_photos[include.folder] -%}
+{%- assign photos = site.static_files | where_exp: 'photo', 'photo.path contains folder' | sort: 'name' | reverse -%}
+{%- assign extensions = '.jpg,.jpeg,.png,.webp,.gif' | split: ',' -%}
+{%- assign passes = 2 -%}
+{%- if include.folder == 'gallery' -%}
+  {%- assign passes = 1 -%}
+  {%- assign keys = '' | split: '' -%}
+  {%- assign remaining = '' | split: '' -%}
+  {%- for photo in photos -%}
+    {%- assign order = details[photo.name].order -%}
+    {%- if order -%}
+      {%- assign key = order | plus: 1000000 | append: photo.path -%}
+      {%- assign keys = keys | push: key -%}
+    {%- else -%}
+      {%- assign remaining = remaining | push: photo -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign ordered = '' | split: '' -%}
+  {%- assign keys = keys | sort -%}
+  {%- for key in keys -%}
+    {%- assign path = key | slice: 7, key.size -%}
+    {%- assign photo = photos | where: 'path', path | first -%}
+    {%- assign ordered = ordered | push: photo -%}
+  {%- endfor -%}
+  {%- assign photos = ordered | concat: remaining -%}
+{%- endif -%}
+{%- for pass in (1..passes) -%}
+  {%- for photo in photos -%}
+    {%- assign folder_length = photo.path.size | minus: photo.name.size | minus: 1 -%}
+    {%- assign directory = photo.path | slice: 0, folder_length -%}
+    {%- assign extension = photo.extname | downcase -%}
+    {%- if directory != folder -%}{%- continue -%}{%- endif -%}
+    {%- unless extensions contains extension -%}{%- continue -%}{%- endunless -%}
+    {%- assign record = details[photo.name] -%}
+    {%- if passes == 2 -%}
+      {%- if pass == 1 and record.taken_at == nil -%}{%- continue -%}{%- endif -%}
+      {%- if pass == 2 and record.taken_at -%}{%- continue -%}{%- endif -%}
+    {%- endif -%}
+    <figure class="{{ include.slide_class }}" data-photo-slide>
+      <img src="{{ photo.path | relative_url }}" alt="{{ record.alt | default: include.alt | escape }}"
+           loading="lazy" decoding="async"{% if record.width and record.height %}
+           width="{{ record.width }}" height="{{ record.height }}"{% endif %}>
+      {%- if record.caption %}
+      <figcaption>{{ record.caption | escape }}</figcaption>
+      {%- endif %}
+    </figure>
+  {%- endfor -%}
+{%- endfor -%}

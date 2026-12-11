@@ -274,71 +274,232 @@
     setInterval(refresh, 10 * 60 * 1000);
   }
 
-  /* ---------- Photo carousel ---------- */
-  // One photo at a time, cross-faded. A single timer advances it at a fixed interval.
-  const carousel = document.querySelector('[data-carousel]');
-  if (!carousel) return;
+  /* ---------- Photo carousels ---------- */
+  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll('[data-photo-slide]')];
+    if (!slides.length) return;
 
-  const slides = [...carousel.querySelectorAll('.carousel-slide')];
-  const dotsEl = carousel.querySelector('.carousel-dots');
-  const INTERVAL = 10000;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index = 0;
-  let timer;
-  let hovering = false;
-  let focused = false;
+    const gallery = carousel.dataset.carousel === 'gallery';
+    const narrow = window.matchMedia('(max-width: 760px)');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const dots = carousel.querySelector('.carousel-dots');
+    const status = carousel.querySelector('.gallery-status');
+    const controls = carousel.querySelector('.gallery-controls');
+    const autoplayButton = carousel.querySelector('.gallery-autoplay');
+    const track = carousel.querySelector('.gallery-track');
+    const previous = carousel.querySelector('.carousel-prev');
+    const next = carousel.querySelector('.carousel-next');
+    let page = 0;
+    let timer;
+    let hovering = false;
+    let paused = motionPreference.matches;
+    let visiblePhotos = [];
+    let fades = [];
+    let galleryRequest = 0;
+    let galleryPages = [];
+    let galleryLayout;
 
-  const show = (i) => {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((el, n) => {
-      el.classList.toggle('is-active', n === index);
-      el.setAttribute('aria-hidden', String(n !== index));
-    });
-    [...dotsEl.children].forEach((b, n) => b.classList.toggle('is-active', n === index));
-  };
+    const packGallery = (available, height, gap) => {
+      const singlePhoto = narrow.matches;
+      const rows = [[]];
+      let row = rows[0];
+      let rowWidth = 0;
+      slides.forEach((slide, index) => {
+        const image = slide.querySelector('img');
+        const ratio = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+        const width = height * ratio || available;
+        if (row.length && (singlePhoto || (row.length >= 2 && rowWidth + gap + width > available))) {
+          row = [];
+          rows.push(row);
+          rowWidth = 0;
+        }
+        if (row.length) rowWidth += gap;
+        row.push({ slide, index, width });
+        rowWidth += width;
+      });
 
-  // Always clears the old timer first, so timers can never stack up.
-  const schedule = () => {
-    clearInterval(timer);
-    if (!reduceMotion && !hovering && !focused && !document.hidden) {
-      timer = setInterval(() => show(index + 1), INTERVAL);
+      if (!singlePhoto && rows.length > 1 && row.length === 1) {
+        rows.pop();
+        rows[rows.length - 1].push(row[0]);
+      }
+
+      return rows.map((photos) => {
+        const totalWidth = photos.reduce((sum, photo) => sum + photo.width, 0);
+        const scale = Math.min(1, (available - gap * (photos.length - 1)) / totalWidth);
+        let offset = 0;
+        return photos.map((photo) => {
+          const width = Math.floor(photo.width * scale);
+          const position = offset;
+          offset += width + gap;
+          return { ...photo, width, offset: position, height: singlePhoto ? height : height * scale };
+        });
+      });
+    };
+
+    const renderGallery = (row, fade) => {
+      fades.forEach((animation) => animation.cancel());
+      fades = [];
+      const previousPhotos = visiblePhotos;
+      const photos = row.map(({ slide }) => slide);
+      visiblePhotos = photos;
+      const outgoing = previousPhotos.filter((slide) => !photos.includes(slide));
+      row.forEach(({ slide, width, offset, height }) => {
+        slide.style.setProperty('--gallery-photo-width', `${width}px`);
+        slide.style.setProperty('--gallery-photo-offset', `${offset}px`);
+        slide.style.setProperty('--gallery-photo-height', `${height}px`);
+      });
+      slides.forEach((slide) => {
+        const visible = photos.includes(slide);
+        slide.hidden = !visible && !(fade && outgoing.includes(slide));
+        slide.setAttribute('aria-hidden', String(!visible));
+      });
+      if (!fade) return;
+
+      const options = { duration: 700, easing: 'ease' };
+      photos.filter((slide) => !previousPhotos.includes(slide)).forEach((slide) => {
+        fades.push(slide.animate([{ opacity: 0 }, { opacity: 1 }], options));
+      });
+      outgoing.forEach((slide) => {
+        const animation = slide.animate([{ opacity: 1 }, { opacity: 0 }], { ...options, fill: 'forwards' });
+        fades.push(animation);
+        animation.finished.catch(() => {}).then(() => {
+          if (!visiblePhotos.includes(slide)) slide.hidden = true;
+          animation.cancel();
+        });
+      });
+    };
+
+    const pageCount = () => gallery ? galleryPages.length : slides.length;
+    const show = async (newPage, transition = true) => {
+      const count = pageCount();
+      page = (newPage + count) % count;
+      const row = gallery ? galleryPages[page] : null;
+      const first = row ? row[0].index : page;
+      const last = first + (row?.length ?? 1);
+      if (gallery) {
+        const request = ++galleryRequest;
+        if (transition) {
+          // Decode the new row before hiding or fading the current one.
+          await Promise.allSettled(row.map(({ slide }) => {
+            const photo = slide.querySelector('img');
+            photo.loading = 'eager';
+            return photo.decode();
+          }));
+          if (request !== galleryRequest) return;
+        }
+        renderGallery(row, transition && !motionPreference.matches);
+      } else {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === first);
+          slide.setAttribute('aria-hidden', String(i !== first));
+        });
+      }
+      if (dots) {
+        [...dots.children].forEach((button, i) => {
+          button.classList.toggle('is-active', i === first);
+          if (i === first) button.setAttribute('aria-current', 'true');
+          else button.removeAttribute('aria-current');
+        });
+      }
+      if (status) {
+        const range = last === first + 1 ? String(last) : `${first + 1}–${last}`;
+        status.textContent = `${range} of ${slides.length}`;
+        controls.hidden = count === 1;
+      }
+    };
+
+    // Both carousels advance automatically and pause during interaction.
+    const schedule = () => {
+      clearInterval(timer);
+      const autoplay = gallery ? !paused : !motionPreference.matches;
+      const rotating = autoplay && pageCount() > 1 && !hovering
+          && !carousel.matches(':focus-visible') && !carousel.querySelector(':focus-visible')
+          && !document.hidden;
+      if (status) status.setAttribute('aria-live', rotating ? 'off' : 'polite');
+      if (rotating) {
+        timer = setInterval(() => show(page + 1), 10000);
+      }
+    };
+    const go = (newPage) => { show(newPage); schedule(); };
+
+    if (dots) {
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('aria-label', `Show photo ${i + 1}`);
+        dot.addEventListener('click', () => go(i));
+        dots.append(dot);
+      });
     }
-  };
-  const go = (i) => { show(i); schedule(); }; // manual change restarts the full interval
 
-  slides.forEach((_, n) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'carousel-dot';
-    b.setAttribute('aria-label', `Show photo ${n + 1}`);
-    b.addEventListener('click', () => go(n));
-    dotsEl.append(b);
+    previous.addEventListener('click', () => go(page - 1));
+    next.addEventListener('click', () => go(page + 1));
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(page + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+
+    let touchStart;
+    carousel.addEventListener('touchstart', (event) => {
+      touchStart = event.touches[0];
+    }, { passive: true });
+    carousel.addEventListener('touchend', (event) => {
+      if (!touchStart) return;
+      const { clientX, clientY } = event.changedTouches[0];
+      const dx = clientX - touchStart.clientX;
+      const dy = clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(page + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    carousel.addEventListener('touchcancel', () => { touchStart = null; });
+
+    carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+    carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+    carousel.addEventListener('focusin', schedule);
+    carousel.addEventListener('focusout', () => queueMicrotask(schedule));
+    document.addEventListener('visibilitychange', schedule);
+
+    if (gallery) {
+      const updateAutoplayButton = () => {
+        const action = paused ? 'Play' : 'Pause';
+        autoplayButton.textContent = action;
+        autoplayButton.setAttribute('aria-label', `${action} slideshow`);
+        schedule();
+      };
+      autoplayButton.addEventListener('click', () => {
+        paused = !paused;
+        updateAutoplayButton();
+      });
+      motionPreference.addEventListener('change', () => {
+        paused = motionPreference.matches;
+        updateAutoplayButton();
+      });
+      const reflow = () => {
+        const available = track.getBoundingClientRect().width;
+        const height = parseFloat(getComputedStyle(slides[0].querySelector('img')).maxHeight);
+        const gap = parseFloat(getComputedStyle(track).columnGap);
+        const layout = `${available}/${height}/${gap}/${narrow.matches}`;
+        if (!available || layout === galleryLayout) return;
+        galleryLayout = layout;
+        const first = visiblePhotos[0];
+        galleryPages = packGallery(available, height, gap);
+        const nextPage = galleryPages.findIndex((row) => row.some(({ slide }) => slide === first));
+        show(Math.max(0, nextPage), false);
+        schedule();
+      };
+      carousel.classList.add('is-ready');
+      reflow();
+      new ResizeObserver(reflow).observe(track);
+      narrow.addEventListener('change', reflow);
+      updateAutoplayButton();
+    } else {
+      previous.hidden = next.hidden = slides.length === 1;
+      carousel.classList.add('is-ready');
+      show(0, false);
+      schedule();
+    }
   });
-
-  carousel.querySelector('.carousel-prev').addEventListener('click', () => go(index - 1));
-  carousel.querySelector('.carousel-next').addEventListener('click', () => go(index + 1));
-  carousel.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { go(index - 1); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { go(index + 1); e.preventDefault(); }
-  });
-
-  // Swipe on touch screens.
-  let startX = null;
-  carousel.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-  carousel.addEventListener('touchend', (e) => {
-    if (startX === null) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    startX = null;
-    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-
-  // Pause while hovered or keyboard-focused; resume with a full interval.
-  carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
-  carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
-  carousel.addEventListener('focusin', (e) => { focused = e.target.matches(':focus-visible'); schedule(); });
-  carousel.addEventListener('focusout', () => { focused = false; schedule(); });
-  document.addEventListener('visibilitychange', schedule);
-
-  show(0);
-  schedule();
 })();
