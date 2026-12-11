@@ -1,10 +1,18 @@
 {%- comment -%}
   One person from the members collection.
-  include.member, include.expandable (bool), include.show_position (bool), include.featured (bool), include.alumni (bool)
+  include.member, include.expandable (bool), include.show_position (bool), include.alumni (bool)
   person.projects is filled in by _plugins/projects.rb; person.publications by _plugins/publications.rb.
 {%- endcomment -%}
 {%- assign person = include.member -%}
 {%- assign bio = person.content | strip -%}
+{%- assign orcid_url = person.orcid_url | default: person.orcid | strip -%}
+{%- if orcid_url != "" -%}
+  {%- assign https_prefix = orcid_url | slice: 0, 18 -%}
+  {%- assign http_prefix = orcid_url | slice: 0, 17 -%}
+  {%- if https_prefix != "https://orcid.org/" and http_prefix != "http://orcid.org/" -%}
+    {%- assign orcid_url = orcid_url | prepend: "https://orcid.org/" -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign has_projects = false -%}
 {%- if person.projects.size > 0 -%}{%- assign has_projects = true -%}{%- endif -%}
 {%- assign has_pubs = false -%}
@@ -19,10 +27,10 @@
 {%- endunless -%}
 
 {%- if can_expand -%}
-<details class="member-card{% if include.featured %} is-featured{% endif %}" id="{{ person.slug }}">
+<details class="member-card" id="{{ person.slug }}"{% if person.previous_slug %} data-previous-slug="{{ person.previous_slug | escape }}"{% endif %}>
   <summary>
 {%- else -%}
-<article class="member-card{% if include.featured %} is-featured{% endif %}{% if include.alumni %} is-alumni{% endif %} is-static" id="{{ person.slug }}">
+<article class="member-card{% if include.alumni %} is-alumni{% endif %} is-static" id="{{ person.slug }}"{% if person.previous_slug %} data-previous-slug="{{ person.previous_slug | escape }}"{% endif %}>
   <div class="member-face">
 {%- endif -%}
     <span class="member-photo{% unless portrait %} is-placeholder{% endunless %}">
@@ -33,7 +41,15 @@
       {%- endif -%}
     </span>
     <span class="member-meta">
-      <span class="member-name">{{ person.name }}</span>
+      <span class="member-name-row">
+        <span class="member-name">{{ person.name }}</span>
+        {%- if orcid_url != "" %}
+        <a class="member-orcid" href="{{ orcid_url | escape }}" target="_blank" rel="noopener"
+           aria-label="View ORCID profile for {{ person.name | escape }}">
+          <img src="{{ '/assets/images/orcid-id.png' | relative_url }}" alt="" width="24" height="24">
+        </a>
+        {%- endif %}
+      </span>
       {%- if include.show_position and person.position -%}
       <span class="member-position">{{ person.position }}</span>
       {%- endif -%}

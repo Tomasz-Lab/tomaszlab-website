@@ -1,5 +1,6 @@
 ---
 name: "Daryna Yakymenko"
+orcid_url: "https://orcid.org/0009-0001-5194-0268"
 group: alumni
 alumni_group: staff
 position: "Research Assistant"

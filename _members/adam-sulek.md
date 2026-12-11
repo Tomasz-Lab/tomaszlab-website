@@ -1,5 +1,7 @@
 ---
+previous_slug: adam
 name: "Adam Sułek"
+orcid_url: "https://orcid.org/0000-0002-4248-1047"
 group: postdoc
 position: "Postdoctoral Researcher"
 image: "/assets/images/members/adam-sulek.png"

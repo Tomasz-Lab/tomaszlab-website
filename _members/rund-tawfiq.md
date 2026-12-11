@@ -1,4 +1,5 @@
 ---
+previous_slug: rund
 name: "Rund Tawfiq"
 group: postdoc
 position: "Postdoctoral Researcher"

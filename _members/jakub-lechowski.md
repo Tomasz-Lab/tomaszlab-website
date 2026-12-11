@@ -1,5 +1,6 @@
 ---
 name: "Jakub Lechowski"
+orcid_url: "https://orcid.org/0009-0006-9531-0723"
 group: phd
 position: "PhD Student"
 image: "/assets/images/members/jakub-lechowski.png"

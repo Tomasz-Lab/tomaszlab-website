@@ -1,4 +1,6 @@
 ---
+previous_slug: sylwia
+orcid_url: "https://orcid.org/0009-0004-2301-5886"
 name: "Sylwia Bożek"
 group: staff
 position: "Junior Research Specialist"

@@ -1,4 +1,5 @@
 ---
+previous_slug: tomasz
 name: "Tomasz Kościółek"
 group: leader
 position: "Group Leader"

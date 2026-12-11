@@ -21,21 +21,10 @@
   line-height: 1.2;
 }
 
-.member-leaders {
-  display: grid;
-  gap: 1rem;
-  max-width: 760px;
-}
-
 .member-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-  gap: 0.75rem;
-}
-
-.member-grid--alumni {
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(12.25rem, 1fr));
+  gap: 0.85rem;
 }
 
 .members-subgroup {
@@ -56,6 +45,7 @@
 }
 
 .member-grid .member-meta {
+  min-height: 7.5rem;
   padding: 0.65rem 0.7rem 0.75rem;
 }
 
@@ -104,6 +94,7 @@
 }
 
 .member-grid .member-card[open] .member-meta {
+  min-height: 0;
   padding: 0;
 }
 
@@ -201,8 +192,32 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   gap: 0.2rem;
   padding: 0.95rem 1rem 1rem;
+}
+
+.member-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.member-orcid {
+  display: inline-flex;
+  flex: none;
+  padding: 0.2rem;
+  border-radius: 0.35rem;
+}
+
+.member-orcid:hover {
+  background: rgba(26, 35, 50, 0.08);
+}
+
+.member-orcid:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 .member-name {
@@ -320,39 +335,6 @@
 
 .member-bio a:hover {
   color: var(--brand-strong);
-}
-
-.member-card.is-featured {
-  max-width: 760px;
-}
-
-.member-card.is-featured summary,
-.member-card.is-featured .member-face {
-  flex-direction: row;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.15rem 1.25rem 1.15rem 1.15rem;
-}
-
-.member-card.is-featured .member-photo {
-  width: 9.5rem;
-  height: 9.5rem;
-  flex-shrink: 0;
-  aspect-ratio: auto;
-  border-radius: 0.85rem;
-}
-
-.member-card.is-featured .member-meta {
-  padding: 0.2rem 0.2rem 0.2rem 0;
-}
-
-.member-card.is-featured .member-name {
-  font-size: clamp(1.45rem, 2vw, 1.85rem);
-}
-
-.member-card.is-featured .member-bio {
-  margin: 0 1.15rem 1.1rem;
-  padding: 0.15rem 0 0.15rem;
 }
 
 .member-projects,

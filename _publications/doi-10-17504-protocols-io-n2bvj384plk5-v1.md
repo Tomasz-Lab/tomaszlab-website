@@ -2,7 +2,7 @@
 title: "XRF Soil Sample Preparation v1"
 authors:
   - name: "rund.tawfiq not provided"
-    person: "rund"
+    person: "rund-tawfiq"
 pub_date: "2023-08-10"
 kind: "preprint"
 doi: "10.17504/protocols.io.n2bvj384plk5/v1"

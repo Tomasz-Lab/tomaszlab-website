@@ -1,5 +1,7 @@
 ---
+previous_slug: piotr
 name: "Piotr Urbańczyk"
+orcid_url: "https://orcid.org/0000-0001-8838-2354"
 group: staff
 position: "Scientific Programmer"
 image: "/assets/images/members/piotr-urbanczyk.png"
