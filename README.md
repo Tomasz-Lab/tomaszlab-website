@@ -37,6 +37,32 @@ bundle exec jekyll build   # production output in _site/
 
 ## Adding content
 
+### Home photos
+
+1. Put a JPG, JPEG, PNG, WebP or GIF in `assets/images/home/seminars/` for the
+   seminar carousel or `assets/images/home/gallery/` for the Gallery.
+2. To add a caption, alternative text or a missing capture time, edit
+   `_data/home_photos.yml`. Use the folder and current filename as keys.
+   Include the date, place and people in the caption when known.
+
+   ```yaml
+   gallery:
+     team-outing.jpg:
+       order: 53
+       taken_at: "2026-09-10 15:30:00"
+       caption: "Lab outing in Kraków on 10 September 2026."
+       alt: "Members of the lab together outdoors."
+   ```
+
+3. For a local preview, install ExifTool and run
+   `ruby .github/scripts/prepare-home-photos.rb` before building. GitHub Pages
+   runs the same step before publishing. The script renames dated photos to
+   `YYYY-MM-DD_HH-mm-ss.ext`, adds a suffix when needed, and moves their
+   caption, alt text and order to the new key. The Gallery uses `order` when
+   provided and appends photos without it. It records dimensions automatically
+   to fit full photos into each row. Seminar photos with dates appear newest
+   first, followed by undated photos. Undated photos keep their filenames.
+
 ### A project
 
 Add `_projects/<name>.md`:

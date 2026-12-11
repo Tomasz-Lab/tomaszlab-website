@@ -169,3 +169,113 @@
     text-align: left;
   }
 }
+.seminars:has(+ .home-gallery) {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.home-gallery.section-space {
+  padding-top: clamp(1rem, 2vw, 1.75rem);
+}
+
+.home-gallery .container {
+  width: min(1360px, calc(100% - 2rem));
+}
+
+.home-gallery .section-head {
+  margin-bottom: 1.25rem;
+}
+
+.gallery-track {
+  --gallery-max-height: clamp(16rem, 34vw, 29rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.gallery-slide {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  margin: 0;
+  overflow: hidden;
+}
+
+.gallery-carousel.is-ready .gallery-slide {
+  grid-area: 1 / 1;
+  width: var(--gallery-photo-width);
+  margin-inline-start: var(--gallery-photo-offset);
+  justify-self: start;
+}
+
+.gallery-carousel.is-ready .gallery-track {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-slide img {
+  display: block;
+  width: 100%;
+  height: var(--gallery-photo-height, var(--gallery-max-height));
+  max-height: var(--gallery-max-height);
+  object-fit: contain;
+}
+
+.gallery-carousel.is-ready .gallery-slide img {
+  object-position: left center;
+}
+
+.gallery-slide[hidden],
+.gallery-controls[hidden] {
+  display: none;
+}
+
+.gallery-slide figcaption,
+.carousel-slide figcaption {
+  padding: 0.55rem 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.gallery-button,
+.gallery-autoplay {
+  height: 2.5rem;
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-radius: 50%;
+  background: #fdfcfb;
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.gallery-button {
+  width: 2.5rem;
+  font-size: 1.5rem;
+}
+
+.gallery-autoplay {
+  padding-inline: 0.85rem;
+}
+
+.gallery-button:hover,
+.gallery-autoplay:hover {
+  background: #eee9e4;
+}
+
+.gallery-status {
+  min-width: 6rem;
+  margin: 0;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .gallery-track {
+    grid-template-columns: 1fr;
+  }
+}

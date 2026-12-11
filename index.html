@@ -85,28 +85,31 @@ seo:
 
       <div class="carousel reveal" data-carousel role="region" aria-roledescription="carousel" aria-label="Seminar photos" tabindex="0">
         <div class="carousel-track">
-          {% assign seminar_photos = site.static_files | sort: "name" %}
-        
-          {% for photo in seminar_photos %}
-            {% assign folder = photo.path | slice: 0, 29 %}
-            {% assign extension = photo.extname | downcase %}
-        
-            {% if folder == "/assets/images/home/seminars/" %}
-              {% if extension == ".jpg" or extension == ".jpeg" or extension == ".png" or extension == ".webp" %}
-                <figure class="carousel-slide" aria-hidden="true">
-                  <img
-                    src="{{ photo.path | relative_url }}"
-                    alt="Photo from a TomaszLab seminar"
-                    loading="lazy"
-                  />
-                </figure>
-              {% endif %}
-            {% endif %}
-          {% endfor %}
+          {% include home-photos.html folder="seminars" slide_class="carousel-slide" alt="Photo from a TomaszLab seminar" %}
         </div>
         <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
         <button class="carousel-btn carousel-next" type="button" aria-label="Next photos">&#8250;</button>
         <div class="carousel-dots" role="group" aria-label="Choose photo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space home-gallery" id="gallery">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 id="gallery-heading">Gallery</h2>
+    </header>
+    <div class="gallery-carousel reveal" data-carousel="gallery" role="region"
+         aria-roledescription="carousel" aria-labelledby="gallery-heading" tabindex="0">
+      <div class="gallery-track">
+        {% include home-photos.html folder="gallery" slide_class="gallery-slide" alt="Photo from the TomaszLab gallery" %}
+      </div>
+      <div class="gallery-controls" hidden>
+        <button class="gallery-button carousel-prev" type="button" aria-label="Previous photos">&#8249;</button>
+        <p class="gallery-status" aria-live="off"></p>
+        <button class="gallery-button carousel-next" type="button" aria-label="Next photos">&#8250;</button>
+        <button class="gallery-autoplay" type="button" aria-label="Pause slideshow">Pause</button>
       </div>
     </div>
   </div>

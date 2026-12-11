@@ -57,6 +57,12 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
+      - name: Prepare Home photos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libimage-exiftool-perl
+          ruby .github/scripts/prepare-home-photos.rb
+
       - run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production

@@ -215,6 +215,13 @@
   transition: opacity 700ms ease;
 }
 
+.carousel-slide:has(figcaption) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-bottom: 2rem;
+}
+
+.carousel:not(.is-ready) .carousel-slide:first-child,
 .carousel-slide.is-active {
   opacity: 1;
 }
