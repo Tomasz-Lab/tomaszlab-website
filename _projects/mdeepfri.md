@@ -15,6 +15,23 @@ stack: Function prediction methods
 image: "/assets/images/projects/fryingpan.png"
 sequence: 1
 gadget_no: 17
+tool:
+  name: Metagenomic-DeepFRI
+  description: >-
+    A pipeline for predicting protein functions and annotating metagenomic
+    gene catalogues with Gene Ontology terms using DeepFRI.
+  contributors:
+    - Valentyn Bezshapkin
+    - Filip Schymik
+    - Piotr Kucharski
+    - Paweł Szczerbiak
+    - Jakub W. Wojciechowski
+    - Łukasz M. Szydłowski
+    - Tomasz Kościółek
+  publications:
+    - title: Scaling and democratising structure-based protein function prediction with metagenomic-deepFRI
+      url: https://doi.org/10.64898/2026.04.27.720983
+      citation: bioRxiv preprint, 2026
 ---
 
 *A pipeline for annotation of genes with [DeepFRI](https://github.com/flatironinstitute/DeepFRI),

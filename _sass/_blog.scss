@@ -159,6 +159,84 @@
   margin: 0 0 0.45rem;
 }
 
+.tool-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+
+.tool-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tool-card-heading {
+  margin-bottom: 1.1rem;
+}
+
+.tool-card-heading .blog-card-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tool-github {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  color: var(--brand);
+}
+
+.tool-github:hover {
+  background: rgba(26, 35, 50, 0.08);
+}
+
+.tool-card-section {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.tool-card-section summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  list-style: none;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-card-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-card-section summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: none;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.tool-card-section[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.tool-card-section p,
+.tool-card-section ul {
+  margin: 0.35rem 0 0;
+}
+
+.tool-card-section ul {
+  padding-inline-start: 1.1rem;
+}
+
 .blog-card-icon {
   display: grid;
   place-items: center;
