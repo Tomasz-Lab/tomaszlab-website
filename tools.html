@@ -1,27 +1,68 @@
 ---
 layout: default
 title: Tools
-description: "Software and web tools developed by the group."
+description: "Software and web tools developed and maintained by the group."
 permalink: /tools/
 ---
 
 <section class="section-space">
-  <div class="container narrow">
+  <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow">Research</p>
       <h1>Tools</h1>
-      <p>Software and web tools developed by the group.</p>
+      <p>{{ page.description }}</p>
     </header>
 
-    {% assign tools = site.projects | where: "stack", "Tools" | sort: "sequence" %}
+    {% assign tools = site.projects | where_exp: "project", "project.tool or project.stack == 'Tools'" | sort: "sequence" %}
     {% if tools.size > 0 %}
     <ol class="blog-list">
       {% for project in tools %}
       <li class="blog-card reveal">
-        <a href="{{ project.url | relative_url }}" class="blog-card-link">
-          <h2 class="blog-card-title">{{ project.title }}</h2>
-          {% if project.description %}<p class="blog-card-subtitle">{{ project.description }}</p>{% endif %}
-        </a>
+        <div class="blog-card-link tool-card">
+          <div class="tool-card-content">
+            {% assign tool = project.tool %}
+            <div class="blog-card-heading tool-card-heading">
+              {% if project.image and project.image contains "/assets/" %}
+              <span class="blog-card-icon">
+                <img src="{% include image-src.html path=project.image %}" alt="">
+              </span>
+              {% endif %}
+              <h2 class="blog-card-title">
+                <a href="{% if project.github_url %}{{ project.github_url | escape }}{% else %}{{ project.url | relative_url }}{% endif %}">
+                  {{ tool.name | default: project.title | escape }}
+                </a>
+              </h2>
+            </div>
+            {% assign description = tool.description | default: project.description %}
+            {% if description %}<p class="blog-card-subtitle">{{ description | escape }}</p>{% endif %}
+
+            {% if tool.contributors.size > 0 %}
+            <details class="tool-card-section">
+              <summary>Developers and contributors</summary>
+              <p>{{ tool.contributors | join: ', ' | escape }}</p>
+            </details>
+            {% endif %}
+
+            {% if tool.publications.size > 0 %}
+            <details class="tool-card-section">
+              <summary>Related publications</summary>
+              <ul>
+                {% for publication in tool.publications %}
+                <li>
+                  <a href="{{ publication.url | escape }}">{{ publication.title | escape }}</a>
+                  {% if publication.citation %}<span> · {{ publication.citation | escape }}</span>{% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endif %}
+          </div>
+          {% if project.github_url %}
+          <a class="tool-github" href="{{ project.github_url | escape }}"
+             aria-label="{{ tool.name | default: project.title | escape }} on GitHub">
+            <svg viewBox="0 0 16 16" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          {% endif %}
+        </div>
       </li>
       {% endfor %}
     </ol>
