@@ -14,6 +14,7 @@ github_url: "https://github.com/Tomasz-Lab/deepFRI2"
 stack: Function prediction methods
 image: "/assets/images/projects/fryingpan2.png"
 sequence: 1
+status: ongoing
 gadget_no: 17
 ---
 

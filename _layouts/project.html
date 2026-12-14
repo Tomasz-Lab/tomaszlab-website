@@ -30,6 +30,7 @@ layout: default
       {% if page.funding %}
       {% include project-funding.html funding=page.funding %}
       {% endif %}
+      {% include project-duration.html project=page %}
 
       {% if page.tech_stack %}
       <div class="project-tags large">

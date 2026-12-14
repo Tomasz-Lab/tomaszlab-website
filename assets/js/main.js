@@ -98,42 +98,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const projectFilter = document.querySelector('.project-filter');
-  const projectList = document.querySelector('.project-list');
-  const projectEmpty = document.querySelector('.project-empty');
+  const projectTabs = Array.from(document.querySelectorAll('.project-filter [role="tab"]'));
 
-  if (projectFilter && projectList) {
-    const applyFilter = (stack) => {
-      projectList.dataset.active = stack;
-      projectFilter.querySelectorAll('.blog-filter-btn').forEach((button) => {
-        const active = stack !== 'all' && button.dataset.filter === stack;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-
-      let visible = 0;
-      projectList.querySelectorAll('.blog-card').forEach((card) => {
-        const show = stack === 'all' || card.dataset.stack === stack;
-        card.hidden = !show;
-        if (show) {
-          visible += 1;
-        }
-      });
-
-      if (projectEmpty) {
-        projectEmpty.hidden = visible !== 0;
-      }
-    };
-
-    projectFilter.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-filter]');
-      if (!button) {
-        return;
-      }
-      const next = projectList.dataset.active === button.dataset.filter ? 'all' : button.dataset.filter;
-      applyFilter(next);
+  const selectProjectTab = (selectedTab) => {
+    projectTabs.forEach((tab) => {
+      const selected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      tab.classList.toggle('is-active', selected);
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
     });
-  }
+  };
+
+  projectTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectProjectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      const last = projectTabs.length - 1;
+      const destinations = {
+        ArrowLeft: (index + last) % projectTabs.length,
+        ArrowRight: (index + 1) % projectTabs.length,
+        Home: 0,
+        End: last,
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+
+      event.preventDefault();
+      const nextTab = projectTabs[destinations[event.key]];
+      selectProjectTab(nextTab);
+      nextTab.focus();
+    });
+  });
 
   document.querySelectorAll('.member-grid .member-card').forEach((card) => {
     if (!(card instanceof HTMLDetailsElement)) {

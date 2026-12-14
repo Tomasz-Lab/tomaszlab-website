@@ -15,48 +15,65 @@ redirect_from:
       <h1>Projects</h1>
     </header>
 
-    <div class="blog-filter project-filter" role="group" aria-label="Filter projects">
-      {% for stack in site.project_stacks %}
-      <button type="button" class="blog-filter-btn" data-filter="{{ stack }}" aria-pressed="false">{{ stack }}</button>
-      {% endfor %}
+    <div class="blog-filter project-filter" role="tablist" aria-label="Project status">
+      <button type="button" class="blog-filter-btn is-active" role="tab" id="ongoing-tab"
+              aria-controls="ongoing-projects" aria-selected="true">Ongoing</button>
+      <button type="button" class="blog-filter-btn" role="tab" id="completed-tab"
+              aria-controls="completed-projects" aria-selected="false" tabindex="-1">Completed</button>
     </div>
 
-    <ol class="blog-list project-list" data-active="all">
-      {% for project in projects %}
-      <li class="blog-card reveal" data-stack="{{ project.stack }}">
-        {% if project.funding %}
-        <div class="project-list-entry">
-          {% if project.image and project.image contains "/assets/" %}
-          <img class="project-list-illustration" src="{% include image-src.html path=project.image %}"
-               alt="{{ project.image_alt | escape }}" loading="lazy">
-          {% endif %}
-          <div class="project-list-details">
-            <h2 class="blog-card-title">{{ project.title | escape }}</h2>
-            <p class="blog-card-subtitle">{{ project.description | escape }}</p>
-            {% include project-funding.html funding=project.funding %}
-            <a href="{{ project.url | relative_url }}" class="btn btn-primary btn-sm">Learn more</a>
-          </div>
-        </div>
-        {% else %}
-        <a href="{{ project.url | relative_url }}" class="blog-card-link">
-          <div class="blog-card-heading">
-            <span class="blog-card-icon">
+    {% assign statuses = "ongoing,completed" | split: "," %}
+    {% for status in statuses %}
+    {% if status == "completed" %}
+      {% assign status_projects = projects | where: "status", "completed" %}
+    {% else %}
+      {% assign status_projects = projects | where_exp: "project", "project.status != 'completed'" %}
+    {% endif %}
+    <section id="{{ status }}-projects" role="tabpanel" aria-labelledby="{{ status }}-tab"
+             tabindex="0"{% if status == "completed" %} hidden{% endif %}>
+      {% if status_projects.size > 0 %}
+        <ol class="blog-list project-list">
+          {% for project in status_projects %}
+          <li class="blog-card reveal">
+            {% if project.funding %}
+            <div class="project-list-entry">
               {% if project.image and project.image contains "/assets/" %}
-              <img src="{% include image-src.html path=project.image %}" alt="" />
-              {% else %}
-              <span class="blog-card-fallback" aria-hidden="true">{{ project.title | slice: 0, 1 | upcase }}</span>
+              <img class="project-list-illustration" src="{% include image-src.html path=project.image %}"
+                   alt="{{ project.image_alt | escape }}" loading="lazy">
               {% endif %}
-            </span>
-            <h2 class="blog-card-title">{{ project.title }}</h2>
-          </div>
-          {% if project.description %}
-          <p class="blog-card-subtitle">{{ project.description }}</p>
-          {% endif %}
-        </a>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ol>
-    <p class="blog-empty project-empty" hidden>No projects in this group yet.</p>
+              <div class="project-list-details">
+                <h2 class="blog-card-title">{{ project.title | escape }}</h2>
+                <p class="blog-card-subtitle">{{ project.description | escape }}</p>
+                {% include project-funding.html funding=project.funding %}
+                {% include project-duration.html project=project %}
+                <a href="{{ project.url | relative_url }}" class="btn btn-primary btn-sm">Learn more</a>
+              </div>
+            </div>
+            {% else %}
+            <a href="{{ project.url | relative_url }}" class="blog-card-link">
+              <div class="blog-card-heading">
+                <span class="blog-card-icon">
+                  {% if project.image and project.image contains "/assets/" %}
+                  <img src="{% include image-src.html path=project.image %}" alt="" />
+                  {% else %}
+                  <span class="blog-card-fallback" aria-hidden="true">{{ project.title | slice: 0, 1 | upcase }}</span>
+                  {% endif %}
+                </span>
+                <h2 class="blog-card-title">{{ project.title }}</h2>
+              </div>
+              {% if project.description %}
+              <p class="blog-card-subtitle">{{ project.description }}</p>
+              {% endif %}
+              {% include project-duration.html project=project %}
+            </a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+      <p class="blog-empty">No {{ status }} projects yet.</p>
+      {% endif %}
+    </section>
+    {% endfor %}
   </div>
 </section>

@@ -9,6 +9,8 @@ description: >-
   identification, and conventional culture.
 stack: Microbiome Resources
 sequence: 2
+status: ongoing
+start_year: 2024
 gadget_no: 18
 image: /assets/images/projects/sinonasal-microbiome.png
 image_alt: Illustration of the nasal passages and sinuses surrounded by microbes.

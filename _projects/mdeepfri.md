@@ -14,6 +14,8 @@ github_url: "https://github.com/Tomasz-Lab/Metagenomic-DeepFRI"
 stack: Function prediction methods
 image: "/assets/images/projects/fryingpan.png"
 sequence: 1
+status: ongoing
+start_year: 2024
 gadget_no: 17
 tool:
   name: Metagenomic-DeepFRI

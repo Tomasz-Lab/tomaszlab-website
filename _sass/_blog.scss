@@ -13,11 +13,41 @@
   margin: 0 0 1.5rem;
 }
 
+.project-filter {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  margin: 0 0 -1px;
+}
+
 .project-filter .blog-filter-btn {
+  min-width: 0;
+  padding: 0.55rem clamp(0.55rem, 3vw, 1rem);
+  border-radius: 0.65rem 0.65rem 0 0;
   font-family: "Source Sans 3", system-ui, sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.01em;
+  font-size: 0.95rem;
+  letter-spacing: normal;
   text-transform: none;
+  background: transparent;
+}
+
+.project-filter ~ [role="tabpanel"] {
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0 0.8rem 0.8rem 0.8rem;
+  background: transparent;
+}
+
+.project-filter .blog-filter-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.project-filter .blog-filter-btn[aria-selected="true"] {
+  border-color: var(--line);
+  border-bottom-color: var(--brand);
+  background: transparent;
+  color: var(--brand);
 }
 
 .blog-filter-btn {

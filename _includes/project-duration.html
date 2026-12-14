@@ -1,0 +1,10 @@
+{%- assign project = include.project -%}
+{%- if project.start_year %}
+  <p class="project-duration">
+    <strong>Duration:</strong><br>
+    <time datetime="{{ project.start_year }}">{{ project.start_year }}</time>
+    {%- if project.status != "completed" %}–Present
+    {%- elsif project.end_year %}–<time datetime="{{ project.end_year }}">{{ project.end_year }}</time>
+    {%- endif %}
+  </p>
+{%- endif %}
