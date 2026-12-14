@@ -236,6 +236,18 @@
   color: var(--ink-soft);
 }
 
+.project-funding-details {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.project-funding-logo {
+  flex: none;
+  width: 1.65rem;
+  height: auto;
+}
+
 .project-funding strong {
   color: var(--ink);
 }
