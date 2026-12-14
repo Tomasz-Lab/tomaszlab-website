@@ -7,7 +7,7 @@ redirect_from:
   - /blog/
 ---
 
-{% assign projects = site.projects | sort: "sequence" %}
+{% assign projects = site.projects | where_exp: "project", "project.hide_from_projects != true" | sort: "sequence" %}
 
 <section class="section-space blog-section">
   <div class="container">
@@ -38,7 +38,7 @@ redirect_from:
             {% if project.funding %}
             <div class="project-list-entry">
               {% if project.image and project.image contains "/assets/" %}
-              <img class="project-list-illustration" src="{% include image-src.html path=project.image %}"
+              <img class="project-list-illustration{% if project.image_style == 'icon' %} project-list-illustration--icon{% endif %}" src="{% include image-src.html path=project.image %}"
                    alt="{{ project.image_alt | escape }}" loading="lazy">
               {% endif %}
               <div class="project-list-details">
@@ -46,7 +46,13 @@ redirect_from:
                 <p class="blog-card-subtitle">{{ project.description | escape }}</p>
                 {% include project-funding.html funding=project.funding %}
                 {% include project-duration.html project=project %}
-                <a href="{{ project.url | relative_url }}" class="btn btn-primary btn-sm">Learn more</a>
+                <div class="project-list-actions">
+                  <a href="{{ project.url | relative_url }}" class="btn btn-primary btn-sm">Learn more</a>
+                  {% if project.github_button_right and project.github_url %}
+                  <a href="{{ project.github_url | escape }}" class="project-github-button"
+                     target="_blank" rel="noopener" aria-label="View on GitHub"></a>
+                  {% endif %}
+                </div>
               </div>
             </div>
             {% else %}
