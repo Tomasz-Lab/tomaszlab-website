@@ -1,35 +1,37 @@
 - id: bioinformatics-research-group
   name: Bioinformatics Research Group
-  affiliation: Małopolska Centre of Biotechnology, Jagiellonian University, Kraków, Poland.
+  affiliation: Małopolska Centre of Biotechnology, Jagiellonian University, Kraków, Poland
   url: https://mcb.uj.edu.pl/en_GB/labaj-bioinformatyka
   logo: /assets/images/collaborators/labaj-lab.png
 
 - id: department-of-otolaryngology
   name: Department of Otolaryngology
-  affiliation: Jagiellonian University Medical College, Kraków, Poland.
+  affiliation: Jagiellonian University Medical College, Kraków, Poland
   url: https://otolaryngologia.cm-uj.krakow.pl/
   logo: /assets/images/collaborators/jagiellonian-medical-college.png
 
 - id: szczurek-lab
   name: Szczurek Lab
-  affiliation: Faculty of Mathematics, Informatics and Mechanics, University of Warsaw, Warsaw, Poland.
+  affiliation: |-
+    Faculty of Mathematics, Informatics and Mechanics, University of Warsaw, Warsaw, Poland
+    Institute of AI for Health, Helmholtz Munich, Neuherberg, Germany
   url: https://ewaszczureklab.mimuw.edu.pl/
   logo: /assets/images/collaborators/szczurek-lab.png
 
 - id: org-lab
   name: Org Lab
-  affiliation: Institute of Genomics, University of Tartu, Tartu, Estonia.
+  affiliation: Institute of Genomics, University of Tartu, Tartu, Estonia
   url: https://genomics.ut.ee/en/research-group-microbiome
   logo: /assets/images/collaborators/university-of-tartu.svg
 
 - id: schwede-lab
   name: Schwede Lab
-  affiliation: Biozentrum, University of Basel, Basel, Switzerland.
+  affiliation: Biozentrum, University of Basel, Basel, Switzerland
   url: https://www.biozentrum.unibas.ch/research/research-groups/research-groups-a-z/overview/unit/research-group-torsten-schwede
   logo: /assets/images/collaborators/biozentrum.svg
 
 - id: pereira-lab
   name: Pereira Lab
-  affiliation: VIB.AI – Center for AI & Computational Biology, Belgium.
+  affiliation: VIB.AI – Center for AI & Computational Biology, Belgium
   url: https://pereiralab.sites.vib.be/en
   logo: /assets/images/collaborators/vib-ai.png
