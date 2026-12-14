@@ -8,7 +8,7 @@ description: >-
   full-length 16S rRNA gene sequencing, enabling species-level bacterial
   identification, and conventional culture.
 stack: Microbiome Resources
-sequence: 2
+sequence: 4
 status: ongoing
 start_year: 2024
 gadget_no: 18

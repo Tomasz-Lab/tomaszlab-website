@@ -110,8 +110,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  const activateProjectTab = (tab) => {
+    selectProjectTab(tab);
+    const url = new URL(location.href);
+    if (tab.id === 'completed-tab') {
+      url.searchParams.set('status', 'completed');
+    } else {
+      url.searchParams.delete('status');
+    }
+    history.replaceState(history.state, '', url);
+  };
+
+  const requestedStatus = new URLSearchParams(location.search).get('status');
+  const completedProjectTab = projectTabs.find((tab) => tab.id === 'completed-tab');
+  if (requestedStatus === 'completed' && completedProjectTab) {
+    selectProjectTab(completedProjectTab);
+  }
+
   projectTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectProjectTab(tab));
+    tab.addEventListener('click', () => activateProjectTab(tab));
     tab.addEventListener('keydown', (event) => {
       const last = projectTabs.length - 1;
       const destinations = {
@@ -124,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       event.preventDefault();
       const nextTab = projectTabs[destinations[event.key]];
-      selectProjectTab(nextTab);
+      activateProjectTab(nextTab);
       nextTab.focus();
     });
   });

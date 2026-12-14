@@ -1,13 +1,14 @@
 {%- assign funding = include.funding -%}
 <div class="project-funding">
   <strong>Funding:</strong>
-  <div class="project-funding-details">
+  <div class="project-funding-details{% if funding.logo_wide %} project-funding-details--wide-logo{% endif %}">
     {%- if funding.logo %}
       <img class="project-funding-logo" src="{{ funding.logo | relative_url }}" alt="">
     {%- endif %}
     <div>
-      {{ funding.agency | escape }}, grant number
-      <a href="{{ funding.url | escape }}">{{ funding.grant | escape }}</a>.
+      {% if funding.agency_url %}<a href="{{ funding.agency_url | escape }}">{{ funding.agency | escape }}</a>{% else %}{{ funding.agency | escape }}{% endif %},
+      {{ funding.grant_label | default: "grant number" | escape }}
+      {% if funding.url %}<a href="{{ funding.url | escape }}">{{ funding.grant | escape }}</a>{% else %}{{ funding.grant | escape }}{% endif %}
     </div>
   </div>
 </div>

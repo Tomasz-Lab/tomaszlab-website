@@ -19,7 +19,7 @@ layout: default
         <img class="project-hero-illustration" src="{% include image-src.html path=page.image %}"
              alt="{{ page.image_alt | escape }}">
         {% else %}
-        <span class="blog-card-icon">
+        <span class="blog-card-icon{% if page.image_style == 'icon' %} project-title-icon--large{% endif %}">
           <img src="{% include image-src.html path=page.image %}" alt="" />
         </span>
         {% endif %}
@@ -47,23 +47,34 @@ layout: default
       </p>
       {% endif %}
 
-      {% for collaborator in page.collaborators %}
+      {% if page.collaborators.size > 0 %}
+      <p class="project-team project-collaborator">
+        {% if page.collaborators.size > 1 %}
+        <strong>Collaborators:</strong><br>
+        {% else %}
+        <strong>Collaborator:</strong>
+        {% endif %}
+        {% for collaborator in page.collaborators %}
       {% assign group = site.data.collaborators | where: "id", collaborator.group | first %}
-      {% assign affiliation = group.affiliation | strip %}
+      {% assign affiliation = collaborator.affiliation | default: group.affiliation | strip %}
       {% assign affiliation_end = affiliation | slice: -1 %}
       {% if affiliation_end == "." %}
         {% assign affiliation_size = affiliation.size | minus: 1 %}
         {% assign affiliation = affiliation | slice: 0, affiliation_size %}
       {% endif %}
-      <p class="project-team project-collaborator">
-        <strong>Collaborator:</strong> {{ collaborator.name | escape }}{% if group %},
-        <a href="{{ '/collaborators/' | relative_url }}#{{ group.id | escape }}">{{ group.name | escape }}, {{ affiliation | escape }}</a>{% elsif collaborator.affiliation %}, {{ collaborator.affiliation | escape }}{% endif %}{% if collaborator.role %} — {{ collaborator.role | escape }}{% endif %}.
+        {% if collaborator.name %}{{ collaborator.name | escape }}{% if group or collaborator.affiliation %}, {% endif %}{% endif %}{% if group %}
+        <a href="{{ '/collaborators/' | relative_url }}#{{ group.id | escape }}">{{ group.name | escape }}, {{ affiliation | escape }}</a>{% elsif collaborator.affiliation %}{{ collaborator.affiliation | escape }}{% endif %}{% if collaborator.role %} — {{ collaborator.role | escape }}{% endif %}
+        {% unless forloop.last %}<br>{% endunless %}
+        {% endfor %}
       </p>
-      {% endfor %}
+      {% endif %}
 
       <div class="project-actions project-actions-top">
-        {% if page.github_url %}
-        <a href="{{ page.github_url }}" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+        {% if page.github_url and page.github_button_right %}
+        <a href="{{ page.github_url | escape }}" class="project-github-button"
+           target="_blank" rel="noopener" aria-label="View on GitHub"></a>
+        {% elsif page.github_url %}
+        <a href="{{ page.github_url | escape }}" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
         {% endif %}
         {% if page.demo_url %}
         <a href="{{ page.demo_url }}" target="_blank" rel="noopener" class="btn btn-ghost">Live Demo</a>
@@ -74,7 +85,10 @@ layout: default
     <section class="project-content">
       {{ content }}
 
-      {% if page.publications %}
+      {% if page.publication_dois %}
+      {% assign project_publications = site.publications | where_exp: "pub", "page.publication_dois contains pub.doi" | sort: "sort_key" | reverse %}
+      {% include pub-list.html heading="Publications" pubs=project_publications %}
+      {% elsif page.publications %}
       <h2>Publications</h2>
       {% if page.publications.size > 0 %}
       <ul>
