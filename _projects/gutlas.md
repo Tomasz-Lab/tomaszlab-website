@@ -26,7 +26,8 @@ funding:
   agency: National Science Centre, Poland
   grant: 2023/05/Y/NZ2/00080
   url: https://projekty.ncn.gov.pl/?projekt_id=581981
-  logo: /assets/images/projects/ncn-symbol.png
+  logo: /assets/images/projects/ncn-logo-en.png
+  logo_wide: true
 ---
 
 Gutlas will organize proteins produced by human gut bacteria into an atlas that links their sequences, three-dimensional structures, and predicted functions. A Protein Universe Map will let researchers explore related proteins and locate groups whose functions are still unknown.

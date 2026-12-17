@@ -35,13 +35,6 @@ permalink: /tools/
             {% assign description = tool.description | default: project.description %}
             {% if description %}<p class="blog-card-subtitle">{{ description | escape }}</p>{% endif %}
 
-            {% if tool.contributors.size > 0 %}
-            <details class="tool-card-section">
-              <summary>Developers and contributors</summary>
-              <p>{{ tool.contributors | join: ', ' | escape }}</p>
-            </details>
-            {% endif %}
-
             {% if tool.publications.size > 0 %}
             <details class="tool-card-section">
               <summary>Related publications</summary>

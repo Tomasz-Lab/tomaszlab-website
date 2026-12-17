@@ -23,7 +23,8 @@ funding:
   agency: National Science Centre, Poland
   grant: 2019/35/D/NZ2/04353
   url: https://projekty.ncn.gov.pl/en/?projekt_id=461544
-  logo: /assets/images/projects/ncn-symbol.png
+  logo: /assets/images/projects/ncn-logo-en.png
+  logo_wide: true
 publication_dois:
   - 10.1128/spectrum.04109-23
 ---

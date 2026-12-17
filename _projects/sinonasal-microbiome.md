@@ -16,7 +16,8 @@ image: /assets/images/projects/sinonasal-microbiome.png
 image_alt: Illustration of the nasal passages and sinuses surrounded by microbes.
 funding:
   agency: National Science Centre, Poland
-  logo: /assets/images/projects/ncn-symbol.png
+  logo: /assets/images/projects/ncn-logo-en.png
+  logo_wide: true
   grant: 2023/51/D/NZ5/01206
   url: https://projekty.ncn.gov.pl/en/?projekt_id=601842
 members:

@@ -299,8 +299,16 @@
   width: min(11rem, 100%);
 }
 
+.project-funding-details--wide-logo .project-funding-logo[src$="/ncn-logo-en.png"] {
+  width: min(19rem, 100%);
+}
+
 .project-funding-details--wide-logo > div {
   flex: 1 1 12rem;
+}
+
+.project-funding-details--wide-logo .project-funding-logo[src$="/ncn-logo-en.png"] + div {
+  flex-basis: 100%;
 }
 
 .project-funding strong,

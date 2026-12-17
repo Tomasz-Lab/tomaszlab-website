@@ -7,7 +7,7 @@ redirect_from:
   - /blog/
 ---
 
-{% assign projects = site.projects | where_exp: "project", "project.hide_from_projects != true" | sort: "sequence" %}
+{% assign projects_by_year = site.projects | where_exp: "project", "project.hide_from_projects != true" | sort: "start_year" | reverse | group_by: "start_year" %}
 
 <section class="section-space blog-section">
   <div class="container">
@@ -22,12 +22,18 @@ redirect_from:
               aria-controls="completed-projects" aria-selected="false" tabindex="-1">Completed</button>
     </div>
 
+    {% assign ordered_projects = "" | split: "," %}
+    {% for year in projects_by_year %}
+      {% assign by_title = year.items | sort_natural: "title" %}
+      {% assign ordered_projects = ordered_projects | concat: by_title %}
+    {% endfor %}
+
     {% assign statuses = "ongoing,completed" | split: "," %}
     {% for status in statuses %}
     {% if status == "completed" %}
-      {% assign status_projects = projects | where: "status", "completed" %}
+      {% assign status_projects = ordered_projects | where: "status", "completed" %}
     {% else %}
-      {% assign status_projects = projects | where_exp: "project", "project.status != 'completed'" %}
+      {% assign status_projects = ordered_projects | where_exp: "project", "project.status != 'completed'" %}
     {% endif %}
     <section id="{{ status }}-projects" role="tabpanel" aria-labelledby="{{ status }}-tab"
              tabindex="0"{% if status == "completed" %} hidden{% endif %}>
