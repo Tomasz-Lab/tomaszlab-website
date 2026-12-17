@@ -1,0 +1,45 @@
+- name: GUT-FORMer
+  github_url: https://github.com/Tomasz-Lab/gut-former
+  description: >-
+    A Transformer model that combines microbiome taxonomy and functional
+    pathways in a shared representation for cross-modal prediction.
+  publications:
+    - title: A universal taxonomic and functional human gut microbiome model for disease classification and phenotype discovery
+      url: https://doi.org/10.64898/2026.04.30.721924
+      citation: bioRxiv preprint, 2026
+
+- name: Protein Structure Landscape
+  github_url: https://github.com/Tomasz-Lab/protein-structure-landscape
+  description: >-
+    An interactive web server and analysis toolkit for exploring protein
+    structure space, predicted functions, and the origins of protein clusters.
+  publications:
+    - title: Large protein databases reveal structural complementarity and functional locality
+      url: https://doi.org/10.1038/s41467-025-63250-3
+      citation: Nature Communications, 2025
+
+- name: FRIdata
+  github_url: https://github.com/Tomasz-Lab/FRIdata
+  description: >-
+    A scalable workflow for generating and storing non-redundant protein
+    sequences, coordinates, distance maps, and language model embeddings.
+
+- name: deepFRI2
+  github_url: https://github.com/Tomasz-Lab/deepFRI2
+  description: >-
+    A protein function predictor that uses sequence and structure to assign
+    Gene Ontology terms and highlight residues that contribute to predictions.
+  publications:
+    - title: Structure-based protein function prediction using graph convolutional networks
+      url: https://doi.org/10.1038/s41467-021-23303-9
+      citation: Original DeepFRI paper, Nature Communications, 2021
+
+- name: Metagenomic-DeepFRI
+  github_url: https://github.com/Tomasz-Lab/Metagenomic-DeepFRI
+  description: >-
+    A pipeline for predicting protein functions and annotating metagenomic
+    gene catalogues with Gene Ontology terms using DeepFRI.
+  publications:
+    - title: Scaling and democratising structure-based protein function prediction with metagenomic-deepFRI
+      url: https://doi.org/10.64898/2026.04.27.720983
+      citation: bioRxiv preprint, 2026
