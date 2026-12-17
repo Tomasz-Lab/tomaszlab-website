@@ -1,10 +1,10 @@
 ---
 layout: project
-title: "Microbiome time series data reveal predictable patterns of change"
+title: "Predicting microbiome changes over time and in response to perturbations."
 description: >-
-  We developed a statistical framework for tracking how the human gut microbiome
-  changes over time. In four densely sampled individuals, most bacterial species
-  remained relatively stable, while a smaller subset showed pronounced changes.
+  This NCN project used statistical and machine learning methods to study how
+  the human gut microbiome changes over time and to explore the functional
+  diversity of its proteins.
 status: completed
 start_year: 2020
 end_year: 2024
@@ -27,10 +27,11 @@ funding:
   logo_wide: true
 publication_dois:
   - 10.1128/spectrum.04109-23
+  - 10.1038/s41598-022-14055-7
 ---
 
-We analyzed densely sampled gut microbiome time series from four generally healthy individuals. The framework combines statistical tests and predictive models to characterize changes in the community as a whole and in individual bacterial species. It also classifies species by the stability and variability of their abundance and identifies groups with similar fluctuations.
+One part of the project developed a statistical framework for analyzing gut microbiome time series. Using densely sampled data from four generally healthy individuals, the team compared changes in whole communities and individual species and identified groups with similar fluctuations.
 
-The analysis identified six patterns of change over time. Most species remained relatively stable, while a smaller subset showed larger fluctuations. Some groups of bacteria fluctuated together, suggesting relationships that can be investigated in future studies. The [Dynamo repository](https://github.com/Tomasz-Lab/dynamo) contains code for reproducing the figures and implementations of methods used in the study.
+Another part used deep learning embeddings to visualize microbiome protein diversity. The [Dynamo repository](https://github.com/Tomasz-Lab/dynamo) contains code and figure reproduction files for the time-series study.
 
 *Project image cropped from [Figure 1B, Karwowska et al. (2024)](https://doi.org/10.1128/spectrum.04109-23), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
