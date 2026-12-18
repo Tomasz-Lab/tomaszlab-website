@@ -7,7 +7,7 @@ permalink: /tools/
 
 <section class="section-space">
   <div class="container">
-    <header class="section-head reveal">
+    <header class="section-head">
       <h1>Tools</h1>
       <p>{{ page.description }}</p>
     </header>
@@ -16,7 +16,7 @@ permalink: /tools/
     {% if tools.size > 0 %}
     <ol class="blog-list">
       {% for tool in tools %}
-      <li class="blog-card reveal">
+      <li class="blog-card">
         <div class="blog-card-link tool-card">
           <div class="tool-card-content">
             <div class="blog-card-heading tool-card-heading">
@@ -53,7 +53,7 @@ permalink: /tools/
       {% endfor %}
     </ol>
     {% else %}
-    <p class="reveal">No tools listed yet. See <a href="{{ '/projects/' | relative_url }}">Projects</a> for current work.</p>
+    <p>No tools listed yet. See <a href="{{ '/projects/' | relative_url }}">Projects</a> for current work.</p>
     {% endif %}
   </div>
 </section>

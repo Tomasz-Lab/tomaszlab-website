@@ -1,9 +1,16 @@
 # Projects & members: attach each member's projects from `_projects/*.md` (`members:` list of
 # member slugs), link collaborator entries by ID, and compute alumni ordering.
+require "time"
+
 Jekyll::Hooks.register :site, :post_read do |site|
   people = site.collections["members"].docs.to_h { |d| [File.basename(d.path, ".*"), d] }
 
   people.each_value do |m|
+    transition = m.data["alumni_transition"]
+    if transition && site.time >= Time.iso8601(transition.fetch("effective_at"))
+      m.data.merge!(transition.reject { |key, _value| key == "effective_at" })
+      m.data["group"] = "alumni"
+    end
     m.data["projects"] = []
     m.data["resolved_project_buttons"] = Array(m.data["project_buttons"]).dup
     # Descending end_year, then ascending sequence; missing end_year sorts last.

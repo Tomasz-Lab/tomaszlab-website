@@ -11,7 +11,7 @@ redirect_from:
 
 <section class="section-space blog-section">
   <div class="container">
-    <header class="section-head reveal">
+    <header class="section-head">
       <h1>Projects</h1>
     </header>
 
@@ -40,12 +40,12 @@ redirect_from:
       {% if status_projects.size > 0 %}
         <ol class="blog-list project-list">
           {% for project in status_projects %}
-          <li class="blog-card reveal">
+          <li class="blog-card">
             {% if project.funding %}
             <div class="project-list-entry">
               {% if project.image and project.image contains "/assets/" %}
               <img class="project-list-illustration{% if project.image_style == 'icon' %} project-list-illustration--icon{% endif %}" src="{% include image-src.html path=project.image %}"
-                   alt="{{ project.image_alt | escape }}" loading="lazy">
+                   alt="{{ project.image_alt | escape }}" loading="eager">
               {% endif %}
               <div class="project-list-details">
                 <h2 class="blog-card-title">{{ project.title | escape }}</h2>

@@ -1,15 +1,12 @@
 ---
 layout: project
-title: "Generative foundation model of the human gut microbiome for digital twin development and biomedical applications - microbiomeGPT"
+title: "microbiomeGPT - generative foundation model of the human gut microbiome"
 description: >-
-  Development of microbiomeGPT - a generative foundation model of the human gut
-  microbiome trained on metagenomic data. The model integrates taxonomic
-  representation derived from raw metagenomic sequences with a functional layer
-  obtained by predicting protein functions (e.g. enzymatic) from DNA/amino-acid
-  sequences via DeepFRI. It will be used to build a generative Digital Twin of
-  the gut microbiome capable of longitudinal trajectory prediction, "what-if"
-  simulation of interventions (diet, probiotics, antibiotics), microbiome-based
-  biomarker discovery, and clinical decision support.
+  MicrobiomeGPT is a generative foundation model of the human gut microbiome,
+  trained on shotgun metagenomic data to support digital twin development and
+  biomedical applications. By integrating taxonomic and functional information,
+  the model will enable the prediction of microbiome dynamics, simulation of
+  interventions, biomarker discovery and clinical decision support.
 status: ongoing
 start_year: 2026
 sequence: 0
@@ -36,6 +33,8 @@ funding:
   logo_wide: true
 ---
 
-microbiomeGPT will be trained on metagenomic datasets spanning different populations and health conditions. The team will use the model to look for microbiome signatures associated with disease and distinguish patterns shared across people from those specific to an individual. These profiles will form the basis of personalized digital twins of the gut microbiome.
+The model combines a taxonomic layer derived from raw metagenomic sequences (MetaPhlAn) with a functional layer. We will test two sources for the functional layer: HUMAnN profiles of metabolic pathways and enzymes (MetaCyc), and DeepFRI protein-function predictions from DNA and amino-acid sequences. DeepFRI also covers proteins that homology-based annotation misses.
 
-The team will refine and evaluate the digital twins using samples collected from patients over time. In simulations, researchers will compare how the microbiome might respond to different diets or treatments, identify candidate biomarkers, and study how these patterns relate to disease risk. The project aims to support the development of microbiome-based diagnostics and research into more personalized interventions.
+microbiomeGPT will be trained on metagenomic datasets spanning different populations and health conditions. The team will use the model to identify disease-associated microbiome signatures and distinguish patterns shared across individuals from those specific to each person. These profiles will form the basis of personalized digital twins of the gut microbiome.
+
+The digital twins will be refined and evaluated using longitudinal patient data to predict microbiome changes, simulate “what-if” interventions involving diet, probiotics and antibiotics, and assess disease risk. The project also includes a platform that makes these capabilities available to users.

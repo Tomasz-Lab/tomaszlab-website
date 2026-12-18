@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: "0 9 * * 5"
     - cron: "0 10 * * 5"
+    # 00:05 Warsaw time on 1 January 2027, for the scheduled alumni transition.
+    - cron: "5 23 31 12 *"
   workflow_dispatch:
 
 permissions:
@@ -26,8 +28,12 @@ jobs:
       run: ${{ steps.check.outputs.run }}
     steps:
       - id: check
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=Europe/Warsaw date +%H)" = "11" ]; then
+          if [ "${{ github.event_name }}" != "schedule" ] ||
+             [ "$(TZ=Europe/Warsaw date +%H)" = "11" ] ||
+             { [ "$SCHEDULE" = "5 23 31 12 *" ] && [ "$(TZ=Europe/Warsaw date +%F)" = "2027-01-01" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
