@@ -4,13 +4,6 @@ orcid_url: "https://orcid.org/0009-0004-2301-5886"
 name: "Sylwia Bożek"
 group: staff
 position: "Junior Research Specialist"
-alumni_transition:
-  effective_at: "2027-01-01T00:00:00+01:00"
-  alumni_group: staff
-  position: "Research Assistant"
-  end_year: 2026
-  destination:
-    - "[Multi-omics Network Analytics Group](https://multiomics-analytics-group.github.io/research/), DTU Health Technology, Copenhagen, DK"
 image: "/assets/images/members/sylwia-bozek.png"
 sequence: 2
 ---
