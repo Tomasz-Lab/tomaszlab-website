@@ -11,7 +11,7 @@ description: >-
 github_url: "https://github.com/Tomasz-Lab/deepFRI2"
 github_button_right: true
 stack: Function prediction methods
-image: "/assets/images/projects/deepfri2-fryingpan-1pzo-color.png"
+image: "/assets/images/projects/deepfri2-fryingpan-two-colors.png"
 image_style: icon
 sequence: 1
 status: ongoing
