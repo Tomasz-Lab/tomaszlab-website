@@ -91,7 +91,8 @@ layout: default
 
       {% if page.publication_dois %}
       {% assign project_publications = site.publications | where_exp: "pub", "page.publication_dois contains pub.doi" | sort: "sort_key" | reverse %}
-      {% include pub-list.html heading="Publications" pubs=project_publications %}
+      {% assign publication_heading = page.publication_heading | default: "Publications" %}
+      {% include pub-list.html heading=publication_heading pubs=project_publications %}
       {% elsif page.publications %}
       <h2>Publications</h2>
       {% if page.publications.size > 0 %}

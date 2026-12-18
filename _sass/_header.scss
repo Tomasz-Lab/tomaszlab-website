@@ -16,7 +16,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.9rem 1.1rem;
+  padding: 0.95rem 1.1rem;
   border: 1px solid rgba(26, 35, 50, 0.1);
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.78);
@@ -157,15 +157,22 @@
 .brand-logo {
   display: block;
   width: auto;
-  height: 36px;
-  max-width: 100px;
+  height: 48px;
+  max-width: 116px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 @media (max-width: 600px) {
   .brand-logo {
-    height: 28px;
-    max-width: 70px;
+    height: 35px;
+    max-width: 84px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-logo {
+    height: 30px;
+    max-width: 72px;
   }
 }

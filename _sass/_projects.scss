@@ -285,6 +285,10 @@
   gap: 0.55rem;
 }
 
+.project-funding-details + .project-funding-details {
+  margin-top: 0.65rem;
+}
+
 .project-funding-logo {
   flex: none;
   width: 1.65rem;
@@ -301,6 +305,20 @@
 
 .project-funding-details--wide-logo .project-funding-logo[src$="/ncn-logo-en.png"] {
   width: min(19rem, 100%);
+}
+
+.project-funding-details--wide-logo .project-funding-logo[src$="/anthropic-logo.svg"] {
+  width: min(10.45rem, 100%);
+}
+
+.project-funding-details--wide-logo .project-funding-logo[src$="/cyfronet-logo.svg"] {
+  width: min(9.9rem, 100%);
+}
+
+.project-funding-details--wide-logo .project-funding-logo[src$="/anthropic-logo.svg"] + div {
+  align-self: center;
+  line-height: 1.25;
+  padding-block-start: 0.1em;
 }
 
 .project-funding-details--wide-logo > div {

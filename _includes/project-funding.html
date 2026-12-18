@@ -1,14 +1,20 @@
-{%- assign funding = include.funding -%}
+{%- assign funding_entries = include.funding.entries -%}
+{%- unless funding_entries -%}
+  {%- assign funding_entries = "" | split: "," | push: include.funding -%}
+{%- endunless -%}
 <div class="project-funding">
   <strong>Funding:</strong>
+  {%- for funding in funding_entries %}
   <div class="project-funding-details{% if funding.logo_wide %} project-funding-details--wide-logo{% endif %}">
     {%- if funding.logo %}
       <img class="project-funding-logo" src="{{ funding.logo | relative_url }}" alt="">
     {%- endif %}
     <div>
-      {% if funding.agency_url %}<a href="{{ funding.agency_url | escape }}">{{ funding.agency | escape }}</a>{% else %}{{ funding.agency | escape }}{% endif %},
+      {% if funding.agency_url %}<a href="{{ funding.agency_url | escape }}">{{ funding.agency | escape }}</a>{% else %}{{ funding.agency | escape }}{% endif %}{% if funding.grant %},
       {{ funding.grant_label | default: "grant number" | escape }}
       {% if funding.url %}<a href="{{ funding.url | escape }}">{{ funding.grant | escape }}</a>{% else %}{{ funding.grant | escape }}{% endif %}
+      {% endif %}
     </div>
   </div>
+  {%- endfor %}
 </div>
