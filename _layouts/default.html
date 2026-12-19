@@ -14,7 +14,8 @@
     </script>
     {% endif %}
 
-    {% seo %}
+    {% seo title=false %}
+    <title>{% if page.url != '/' and page.title %}{{ page.title | escape }} | {% endif %}SFG</title>
 
     {% comment %} hreflang annotations for pages that have translations {% endcomment %}
     {% if page.translations %}
@@ -60,26 +61,9 @@
 
     <link
       rel="icon"
-      type="image/x-icon"
-      href="{{ '/assets/images/favicon.ico' | relative_url }}"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="{{ '/assets/images/favicon-16x16.png' | relative_url }}"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="{{ '/assets/images/favicon-32x32.png' | relative_url }}"
-    />
-    <link
-      rel="icon"
       type="image/png"
       sizes="192x192"
-      href="{{ '/assets/images/android-chrome-192x192.png' | relative_url }}"
+      href="{{ '/assets/images/sfg-favicon.png' | relative_url }}"
     />
     <link
       rel="apple-touch-icon"

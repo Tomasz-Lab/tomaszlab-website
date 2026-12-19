@@ -144,6 +144,16 @@
 
   .project-list-illustration {
     width: min(100%, 15rem);
+    align-self: center;
+  }
+
+  .project-list .blog-card-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-list .blog-card-icon {
+    align-self: center;
   }
 
   .project-list .blog-card-subtitle {

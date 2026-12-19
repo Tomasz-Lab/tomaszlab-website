@@ -261,9 +261,15 @@
 }
 
 @media (max-width: 760px) {
-  .project-title--illustrated {
+  .project-title--illustrated,
+  .project-title:has(> .blog-card-icon) {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .project-hero-illustration,
+  .project-title > .blog-card-icon {
+    align-self: center;
   }
 }
 
@@ -327,6 +333,27 @@
 
 .project-funding-details--wide-logo .project-funding-logo[src$="/ncn-logo-en.png"] + div {
   flex-basis: 100%;
+}
+
+.project-funding--multiple .project-funding-details {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+}
+
+.project-funding--multiple .project-funding-details--wide-logo .project-funding-logo {
+  width: min(8.7rem, 100%);
+  justify-self: center;
+}
+
+.project-funding--multiple .project-funding-details > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .project-funding--multiple .project-funding-details {
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  }
 }
 
 .project-funding strong,

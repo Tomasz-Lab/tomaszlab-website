@@ -2,7 +2,7 @@
 {%- unless funding_entries -%}
   {%- assign funding_entries = "" | split: "," | push: include.funding -%}
 {%- endunless -%}
-<div class="project-funding">
+<div class="project-funding{% if funding_entries.size > 1 %} project-funding--multiple{% endif %}">
   <strong>Funding:</strong>
   {%- for funding in funding_entries %}
   <div class="project-funding-details{% if funding.logo_wide %} project-funding-details--wide-logo{% endif %}">
