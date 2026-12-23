@@ -29,7 +29,8 @@ collaborators:
   - name: Joanna Szaleniec
     group: department-of-otolaryngology
     role: grant recipient
-publications: []
+publication_dois:
+  - "10.64898/2026.12.10.26368145"
 conferences:
   - title: Poster presentations
     entries:
